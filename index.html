@@ -587,8 +587,7 @@
         <ul>
           <li><a href="#blind-test">① 一真一假盲測投票</a></li>
           <li><a href="#discussion">② 同學即時討論板</a></li>
-          <li><a href="#group-plan">③ 第 11 組分工與 3 分鐘腳本</a></li>
-          <li><a href="#teacher-rubric">④ 生成說明與合規對照</a></li>
+          <li><a href="#group-plan">③ 第 11 組分工與 3 分鐘流程</a></li>
         </ul>
       </nav>
     </div>
@@ -791,26 +790,11 @@
       </div>
 
       <details open>
-        <summary>⏱️ 3 分鐘口頭報告黃金節奏（嚴格遵守歐老師不超時規定）</summary>
+        <summary>⏱️ 1/6 報告流程草稿（預計 3 分鐘）</summary>
         <ul>
-          <li><strong>第 1 分鐘（盲測互動）</strong>：投影【快訊甲】與【快訊乙】，貼出本網頁連結到 Webex 聊天室，請全班 30 秒內投票猜哪一則是真新聞。</li>
-          <li><strong>第 2 分鐘（即時開票＋揭曉）</strong>：現場秀出本頁即時投票長條圖，揭曉【快訊甲】為中央社真實報導、【快訊乙】為 AI 偽造假快訊。</li>
-          <li><strong>第 3 分鐘（精準點評收尾）</strong>：一句話總結「AI 最強偽裝不是文采，而是靠痛點與精準數字讓你忘了查證」，準時下台！<em>（生成說明與 AI 對話過程依老師規定放簡報文字供評分，口頭不贅述）</em></li>
-        </ul>
-      </details>
-    </section>
-
-    <!-- Section 4: Prompt & Rubric -->
-    <section id="teacher-rubric" class="card" aria-labelledby="rubric-heading">
-      <h2 id="rubric-heading">④ 生成說明與歐老師考核合規對照</h2>
-      <details>
-        <summary>📝 展開查看 AI 生成指令（Prompt）與合規檢核表（供整理進 PPT）</summary>
-        <p><strong>使用提示詞設計要點：</strong>模仿台灣中央社／聯合報即時新聞記者口吻，限定約 160 字、主題與真新聞同為「台北捷運＋AI 科技」以拉高盲測難度；切入通勤族滑短影音不戴耳機的真實痛點，注入偽精準數據（板南線 3 列、15 秒、65 分貝）與台灣官話（「傳出、最快明年初、柔性勸導為主、暫不開罰」），並嚴禁 AI 翻譯腔與成語堆砌。</p>
-        <ul>
-          <li>✔ 方向二選一：選定「媒體新聞敘事（即時快訊風）」，與全班幾乎零撞題。</li>
-          <li>✔ 呈現兩則約 160 字快訊（一真一假）供全班投票辨別，反差笑果十足。</li>
-          <li>✔ 簡報文字附完整生成說明、AI 對話截圖、組員分工與失聯處理註記。</li>
-          <li>✔ 口頭報告嚴控 3 分鐘（2027/01/06 最後一次面授），互動感滿分。</li>
+          <li><strong>第 1 分鐘</strong>：秀出【快訊甲】與【快訊乙】，請大家掃碼或點連結投票猜哪一則是真新聞。</li>
+          <li><strong>第 2 分鐘</strong>：看即時投票結果，揭曉【快訊甲】是真的、【快訊乙】是 AI 編的，附上新聞連結。</li>
+          <li><strong>第 3 分鐘</strong>：簡單分享我們覺得 AI 假新聞最容易讓人上當的地方，準時結束。<em>（生成說明與 AI 對話紀錄依老師規定放書面檔上傳作業區，口頭不講）</em></li>
         </ul>
       </details>
     </section>
@@ -1029,7 +1013,7 @@
         const checked = voteForm.querySelector('input[name="choice"]:checked');
         if (!checked) {
           voteStatus.style.color = '#b91c1c';
-          voteStatus.textContent = '❌ 請先點選「文本甲」或「文本乙」再送出投票！';
+          voteStatus.textContent = '❌ 請先點選「快訊甲」或「快訊乙」再送出投票！';
           document.getElementById('choice-a').focus();
           return;
         }
@@ -1052,7 +1036,7 @@
           }
           renderVotes();
           voteStatus.style.color = '#1b6b3a';
-          voteStatus.textContent = `✅ 投票成功！你投給了「文本${choice === 'A' ? '甲' : '乙'}」。`;
+          voteStatus.textContent = `✅ 投票成功！你投給了「快訊${choice === 'A' ? '甲' : '乙'}」。`;
         } catch (err) {
           voteStatus.style.color = '#b91c1c';
           voteStatus.textContent = '❌ 送出失敗，請稍後再試。';
