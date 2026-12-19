@@ -570,6 +570,84 @@
       color: var(--ink-muted);
       font-size: 0.875rem;
     }
+
+    /* 4-Slide 3-Minute Presentation Deck */
+    .slide-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .slide-tab {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .slide-tab[aria-selected="true"] {
+      background: var(--stamp-red);
+      border-color: var(--stamp-red);
+      color: #fff;
+    }
+
+    .slide-stage {
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #fffdf8 0%, #f8f2e6 100%);
+      padding: 1.35rem 1.25rem;
+      min-height: 230px;
+    }
+
+    .slide-kicker {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--stamp-red);
+      background: #efe2da;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .slide-stage h3 {
+      margin: 0 0 0.6rem 0;
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.3rem;
+      color: var(--ink-main);
+    }
+
+    .slide-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .slide-nav button {
+      min-height: 44px;
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .slide-nav button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
   </style>
 </head>
 <body>
@@ -585,15 +663,74 @@
       </div>
       <nav aria-label="頁面導覽">
         <ul>
+          <li><a href="#presentation">🎤 3 分鐘簡報（4頁）</a></li>
           <li><a href="#blind-test">① 一真一假盲測投票</a></li>
           <li><a href="#discussion">② 同學即時討論板</a></li>
-          <li><a href="#group-plan">③ 第 11 組分工與 3 分鐘流程</a></li>
+          <li><a href="#group-plan">③ 第 11 組分工與流程</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="container">
+    <!-- Presentation Mode: 4-Slide 3-Minute Deck -->
+    <section id="presentation" class="card" aria-labelledby="pres-heading">
+      <h2 id="pres-heading">🎤 1/6 口頭報告 4 頁簡報（3 分鐘精簡版）</h2>
+      <p class="lead">點選下方第 1～4 頁即可跟著報告進度同步觀看畫面，不用切換視窗！</p>
+
+      <div class="slide-tabs" role="tablist" aria-label="簡報頁數切換">
+        <button class="slide-tab" type="button" role="tab" aria-selected="true" data-slide="0">第 1 頁：封面</button>
+        <button class="slide-tab" type="button" role="tab" aria-selected="false" data-slide="1">第 2 頁：兩則快訊投票</button>
+        <button class="slide-tab" type="button" role="tab" aria-selected="false" data-slide="2">第 3 頁：開票揭曉＋查證</button>
+        <button class="slide-tab" type="button" role="tab" aria-selected="false" data-slide="3">第 4 頁：思辨收尾</button>
+      </div>
+
+      <div class="slide-stage">
+        <div class="slide-panel" data-slide-panel="0">
+          <span class="slide-kicker">第 1 頁 / 共 4 頁・約 15 秒</span>
+          <h3>媒體新聞敘事即時快訊風：2026 北捷 AI 真假快訊盲測</h3>
+          <p><strong>課程：</strong>國立空中大學 115 上《AI時代的中文敘事與思辨》（ZZZ001）</p>
+          <p><strong>授課教師：</strong>歐喜強 講師</p>
+          <p><strong>第 11 組報告：</strong>陳嬑萱（主講）、李雅慧、張庭語（左同學失聯）</p>
+        </div>
+
+        <div class="slide-panel" data-slide-panel="1" hidden>
+          <span class="slide-kicker">第 2 頁 / 共 4 頁・約 65 秒（含 30 秒投票）</span>
+          <h3>盲測挑戰：下面兩則北捷 AI 快訊，哪一則是真的？</h3>
+          <p><strong>【快訊甲】</strong>北捷攜手科技大廠打造全台首輛 AI 數位列車（淡水信義線／板南線），搭邊緣運算 1 秒回傳異常與裸視 3D 螢幕；國父紀念館站 AI 人流系統更於 2026 年 6 月獲「UITP Awards」科技創新大獎。</p>
+          <p><strong>【快訊乙】</strong>針對車廂滑短影音不戴耳機噪音，北捷傳出最快明年初於板南線 3 列尖峰列車試辦「AI 聲紋靜音感測系統」，逾 15 秒且超標 65 分貝螢幕跳提醒並微調送風音量，暫不開罰。</p>
+          <p><a class="btn-primary" href="#blind-test" style="display:inline-block;text-decoration:none;margin-top:0.35rem;">👇 點此前往下方立即投票（30 秒）</a></p>
+        </div>
+
+        <div class="slide-panel" data-slide-panel="2" hidden>
+          <span class="slide-kicker">第 3 頁 / 共 4 頁・約 55 秒</span>
+          <h3>開票揭曉：【快訊甲】才是 100% 真實新聞！</h3>
+          <p><strong>✅ 【快訊甲】官方查證連結：</strong></p>
+          <ul>
+            <li><a href="https://www.cna.com.tw/news/ahel/202503270086.aspx" target="_blank" rel="noopener noreferrer">中央社（CNA）｜宏碁AI數位列車開進北捷 即時偵測異常狀況</a></li>
+            <li><a href="https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&amp;s=2B35AFF8A1453EC4" target="_blank" rel="noopener noreferrer">臺北市政府新聞稿｜首部AI數位列車啟航！踏入3D新世界</a></li>
+            <li><a href="https://www.asmag.com.tw/showpost/13578.aspx" target="_blank" rel="noopener noreferrer">報導查證｜臺北捷運勇奪2026 UITP Awards卓越成就獎</a></li>
+          </ul>
+          <p><strong>🤖 【快訊乙】為 AI 偽造：</strong>完全虛構，北捷並無 65 分貝靜音車廂試辦計畫。</p>
+        </div>
+
+        <div class="slide-panel" data-slide-panel="3" hidden>
+          <span class="slide-kicker">第 4 頁 / 共 4 頁・約 45 秒</span>
+          <h3>思辨收尾：數據看起來越精準，越要回頭查官方出處</h3>
+          <ul>
+            <li><strong>反差設計：</strong>真實科技躍進（裸視 3D、國際大獎）聽起來反而像科幻；AI 假快訊反而寫得極度貼近日常。</li>
+            <li><strong>AI 偽裝三招：</strong>通勤痛點共鳴 ＋ 偽精準數字（3 列／15 秒／65 分貝）＋ 公部門官話（傳出／柔性勸導）。</li>
+            <li><strong>核心結論：</strong>在 AI 時代，最危險的假訊息往往披著「極度合理」的外衣；養成查核官方出處的習慣，才是我們的思辨防線。</li>
+          </ul>
+        </div>
+
+        <div class="slide-nav">
+          <button id="slide-prev" type="button" disabled>⬅ 上一頁</button>
+          <span id="slide-indicator" style="font-weight:700;font-size:0.92rem;">第 1 / 4 頁</span>
+          <button id="slide-next" type="button">下一頁 ➡</button>
+        </div>
+      </div>
+    </section>
     <!-- Section 1: Blind Test & Live Vote -->
     <section id="blind-test" class="card" aria-labelledby="blind-test-heading">
       <h2 id="blind-test-heading">① 一真一假盲測投票（課堂互動舞台）</h2>
@@ -768,17 +905,17 @@
             <tr>
               <td><strong>112122209 陳嬑萱</strong></td>
               <td>面授分組</td>
-              <td>主責企劃定案、中央社／北市府新聞查證、AI 假快訊指令設計與對話彙整、互動投票網頁架設維護、書面報告完稿與 1/6 課堂 3 分鐘主講</td>
-            </tr>
-            <tr>
-              <td><strong>110222469 張庭語</strong></td>
-              <td>面授分組</td>
-              <td>加入 LINE 群組參與前期分組討論與主題確認</td>
+              <td>全案統整、中央社／北市府新聞查證、AI 假快訊指令設計與對話彙整、互動盲測網頁架設維護、書面完稿與 1/6 課堂 3 分鐘主講</td>
             </tr>
             <tr>
               <td><strong>111122374 李雅慧</strong></td>
               <td>面授分組</td>
-              <td>加入 LINE 群組參與前期分組討論、協助尋找失聯組員與主題確認</td>
+              <td>簡報製作（NotebookLM 版型）＋書面排版協助；亦參與 LINE 群組前期討論、協助尋找失聯組員與主題確認</td>
+            </tr>
+            <tr>
+              <td><strong>110222469 張庭語</strong></td>
+              <td>面授分組</td>
+              <td>加入 LINE 群組參與前期分組討論與主題確認（資料整理項目待確認）</td>
             </tr>
             <tr>
               <td><strong>783106780 左同學</strong></td>
@@ -1131,6 +1268,29 @@
           statusEl.textContent = '請直接複製瀏覽器上方網址列分享。';
         }
       });
+
+      // --- 4-Slide Presentation Switcher ---
+      let curSlide = 0;
+      const slideTabs = document.querySelectorAll('.slide-tab');
+      const slidePanels = document.querySelectorAll('.slide-panel');
+      const slidePrev = document.getElementById('slide-prev');
+      const slideNext = document.getElementById('slide-next');
+      const slideInd = document.getElementById('slide-indicator');
+
+      function showSlide(idx) {
+        curSlide = Math.max(0, Math.min(slidePanels.length - 1, idx));
+        slideTabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === curSlide)));
+        slidePanels.forEach((p, i) => { p.hidden = (i !== curSlide); });
+        if (slidePrev) slidePrev.disabled = (curSlide === 0);
+        if (slideNext) slideNext.disabled = (curSlide === slidePanels.length - 1);
+        if (slideInd) slideInd.textContent = `第 ${curSlide + 1} / ${slidePanels.length} 頁`;
+      }
+
+      slideTabs.forEach((t) => {
+        t.addEventListener('click', () => showSlide(Number(t.dataset.slide || 0)));
+      });
+      if (slidePrev) slidePrev.addEventListener('click', () => showSlide(curSlide - 1));
+      if (slideNext) slideNext.addEventListener('click', () => showSlide(curSlide + 1));
 
       // --- Initial Render & Cloud Sync ---
       renderVotes();
