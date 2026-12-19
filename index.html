@@ -834,15 +834,15 @@
 
     <!-- Section 2: Open Discussion Board -->
     <section id="discussion" class="card" aria-labelledby="discussion-heading">
-      <h2 id="discussion-heading">② 同學即時討論與組員留言板</h2>
-      <p class="lead">免登入！歡迎第 11 組組員在此認領分工、討論修稿，也歡迎全班同學留下「你為什麼猜甲或乙」的觀察！</p>
+      <h2 id="discussion-heading">② 同學即時討論與課堂回饋</h2>
+      <p class="lead">免登入！歡迎老師與全班同學留下「你為什麼猜甲或乙」的觀察，或分享辨識 AI 假新聞的心得！</p>
 
       <form id="msg-form" aria-labelledby="msg-form-title" novalidate>
         <h3 id="msg-form-title">發表新留言</h3>
 
         <div class="field">
           <label for="msg-author">姓名／組別 <span aria-hidden="true">*</span></label>
-          <span id="author-hint" class="hint">例如：第11組-陳嬑萱、王同學</span>
+          <span id="author-hint" class="hint">例如：王同學、第5組-林同學</span>
           <input type="text" id="msg-author" name="author" required maxlength="30" autocomplete="name" aria-describedby="author-hint" data-error="author-error" enterkeyhint="next">
           <div id="author-error" class="error-msg">
             <span role="img" aria-label="錯誤">❌</span> 請輸入你的姓名或暱稱。
@@ -853,12 +853,12 @@
           <legend>留言分類</legend>
           <div class="radio-grid">
             <div class="radio-option">
-              <input type="radio" id="cat-group" name="category" value="組員分工討論" checked>
-              <label for="cat-group">組員分工討論</label>
+              <input type="radio" id="cat-guess" name="category" value="真假文本猜測" checked>
+              <label for="cat-guess">真假文本猜測</label>
             </div>
             <div class="radio-option">
-              <input type="radio" id="cat-guess" name="category" value="真假文本猜測">
-              <label for="cat-guess">真假文本猜測</label>
+              <input type="radio" id="cat-clue" name="category" value="AI 破綻觀察">
+              <label for="cat-clue">AI 破綻觀察</label>
             </div>
             <div class="radio-option">
               <input type="radio" id="cat-feedback" name="category" value="課堂建議回饋">
@@ -869,7 +869,7 @@
 
         <div class="field">
           <label for="msg-content">留言內容 <span aria-hidden="true">*</span></label>
-          <span id="content-hint" class="hint">可輸入想認領的工作、對文本的修改建議，或辨識 AI 味的心得（最多 500 字）</span>
+          <span id="content-hint" class="hint">可分享你猜快訊甲或乙的理由、對兩則新聞的觀察，或對本組報告的回饋（最多 500 字）</span>
           <textarea id="msg-content" name="content" required maxlength="500" aria-describedby="content-hint" data-error="content-error"></textarea>
           <div id="content-error" class="error-msg">
             <span role="img" aria-label="錯誤">❌</span> 請輸入留言內容再送出。
@@ -884,8 +884,8 @@
         <h3>💬 最新留言列表</h3>
         <div class="filter-bar" role="group" aria-label="留言分類篩選">
           <button class="filter-btn" type="button" data-filter="ALL" aria-pressed="true">全部留言</button>
-          <button class="filter-btn" type="button" data-filter="組員分工討論" aria-pressed="false">組員分工討論</button>
           <button class="filter-btn" type="button" data-filter="真假文本猜測" aria-pressed="false">真假文本猜測</button>
+          <button class="filter-btn" type="button" data-filter="AI 破綻觀察" aria-pressed="false">AI 破綻觀察</button>
           <button class="filter-btn" type="button" data-filter="課堂建議回饋" aria-pressed="false">課堂建議回饋</button>
         </div>
         <ul id="msg-list" class="msg-list"></ul>
@@ -949,10 +949,10 @@
         votes: { A: 0, B: 0 },
         messages: [
           {
-            timestamp: '2026-12-01 05:40',
+            timestamp: '2026-12-19 19:50',
             author: '第11組-陳嬑萱',
-            category: '組員分工討論',
-            content: '各位第 11 組的組員大家好！我先擬了一組「2026 北捷 AI 真假快訊盲測」的企劃並架好互動投票網頁，大家可以直接在這裡留言討論方向、認領分工，或提出修改想法喔！'
+            category: '課堂建議回饋',
+            content: '歡迎老師與各位同學來參與第 11 組的北捷 AI 真假快訊盲測！投完票也可以在這裡分享你的判斷理由喔！'
           }
         ]
       };
