@@ -3,139 +3,150 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>第 11 組互動討論與盲測｜一真一假：北捷 AI 時事快訊，哪則是真的？</title>
+  <title>第 11 組互動討論與盲測｜2026 北捷 AI 真假快訊</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-paper: #f6f1e7;
-      --bg-card: #fffdf8;
-      --bg-tint: #efe7d6;
-      --ink-main: #231e1a;
-      --ink-muted: #5a5147;
-      --stamp-red: #9b2c2c;
-      --stamp-red-dark: #742020;
-      --gold: #9a7438;
-      --border: #d8ccb8;
-      --border-strong: #8d7f6b;
-      --ok: #1b6b3a;
-      --err: #b91c1c;
-      --err-bg: #fef2f2;
+      --bg-paper: #f6f3ee;
+      --bg-card: #ffffff;
+      --bg-tint: #efeae0;
+      --ink-main: #1f1b18;
+      --ink-muted: #574f47;
+      --mrt-blue: #0070bd;
+      --mrt-blue-dark: #00538d;
+      --mrt-red: #e3002c;
+      --news-orange: #d97706;
+      --news-orange-dark: #b45309;
+      --stamp-red: #b91c1c;
+      --ok-green: #15803d;
+      --border: #d8d0c3;
+      --border-strong: #8d8272;
       --focus: #0b57d0;
-      --radius: 12px;
-      --shadow: 0 6px 24px rgba(35, 30, 26, 0.07);
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(31, 27, 24, 0.08);
     }
 
     * { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
-      font-size: 16px;
+      font-size: 18px;
     }
 
     body {
       margin: 0;
       font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      line-height: 1.7;
+      line-height: 1.78;
       color: var(--ink-main);
-      background-color: var(--bg-paper);
-      background-image: radial-gradient(rgba(154, 116, 56, 0.08) 1px, transparent 1px);
-      background-size: 24px 24px;
+      background: var(--bg-paper);
+      overflow-x: hidden;
+    }
+
+    body.large-text {
+      font-size: 21px;
     }
 
     .container {
-      width: min(960px, 100% - 2rem);
+      width: min(100% - 1.5rem, 980px);
       margin-inline: auto;
     }
 
-    .visually-hidden:where(:not(:focus-within, :active)) {
-      position: absolute !important;
-      clip-path: inset(50%) !important;
-      overflow: hidden !important;
-      width: 1px !important;
-      height: 1px !important;
-      margin: -1px !important;
-      padding: 0 !important;
-      border: 0 !important;
-      white-space: nowrap !important;
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
 
-    /* Header */
-    header {
-      background: linear-gradient(135deg, #2b211c 0%, #3d2b24 60%, #522823 100%);
-      color: #fbf7ef;
-      padding-block: 2.25rem 1.75rem;
-      border-block-end: 4px solid var(--gold);
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    /* Hero Banner Header */
+    header.hero-header {
+      position: relative;
+      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(0, 112, 189, 0.86) 0%, rgba(20, 24, 38, 0.82) 52%, rgba(227, 0, 44, 0.82) 100%),
+        url("./assets/hero-mrt.jpg") center / cover no-repeat;
+      padding-block: 2.2rem 1.75rem;
+      border-bottom: 4px solid var(--mrt-blue);
     }
 
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.875rem;
-      letter-spacing: 0.06em;
-      color: #f0d7a7;
-      border: 1px solid rgba(240, 215, 167, 0.45);
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
       padding: 0.2rem 0.75rem;
       border-radius: 999px;
-      margin-block-end: 0.75rem;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      margin-bottom: 0.65rem;
     }
 
     h1 {
+      margin: 0 0 0.5rem 0;
       font-family: "Noto Serif TC", serif;
-      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
       line-height: 1.3;
-      margin: 0 0 0.5rem;
-      letter-spacing: 0.04em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
     .subtitle {
-      margin: 0 0 1.25rem;
-      color: #e6dccb;
-      font-size: 1rem;
+      margin: 0 0 1rem 0;
+      font-size: 0.96rem;
+      color: #f3f4f6;
+      max-width: 68ch;
+    }
+
+    .hero-credit {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.82);
+      margin: 0.45rem 0 0 0;
     }
 
     .status-row {
       display: flex;
       flex-wrap: wrap;
+      gap: 0.65rem;
       align-items: center;
-      gap: 0.75rem;
-      margin-block-end: 1.25rem;
+      margin-bottom: 1rem;
     }
 
     .sync-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      font-size: 0.875rem;
-      font-weight: 500;
       padding: 0.3rem 0.8rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(17, 24, 39, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    .sync-badge[data-mode="cloud"] {
-      background: rgba(27, 107, 58, 0.35);
-      border-color: #6ee7b7;
-      color: #ecfdf5;
-    }
-
-    .share-btn {
-      font: inherit;
-      font-size: 0.9rem;
-      min-height: 40px;
-      padding: 0.4rem 0.95rem;
+    .header-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.95rem;
       border-radius: 999px;
-      border: 1px solid #f0d7a7;
-      background: transparent;
-      color: #fbf7ef;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .share-btn:hover {
-      background: rgba(240, 215, 167, 0.16);
+    .header-btn[aria-pressed="true"] {
+      background: #fff;
+      color: var(--ink-main);
     }
 
     nav ul {
@@ -144,434 +155,51 @@
       padding: 0;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.55rem;
     }
 
     nav a {
       display: inline-flex;
       align-items: center;
       min-height: 44px;
-      padding: 0.4rem 0.9rem;
+      padding: 0.35rem 0.85rem;
       border-radius: 8px;
       text-decoration: none;
-      color: #fbf7ef;
-      background: rgba(255, 255, 255, 0.09);
-      font-size: 0.95rem;
-      font-weight: 500;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.86rem;
+      font-weight: 700;
     }
 
-    nav a:hover {
-      background: rgba(240, 215, 167, 0.22);
-    }
-
-    /* Main Sections */
     main {
-      padding-block: 2rem 3.5rem;
-      display: grid;
-      gap: 2rem;
+      padding-block: 1.8rem 2.8rem;
     }
 
-    section.card {
+    .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: clamp(1.25rem, 3vw, 2rem);
       box-shadow: var(--shadow);
+      padding: 1.65rem 1.45rem;
+      margin-bottom: 1.8rem;
     }
 
-    h2 {
+    .card h2 {
+      margin: 0 0 0.65rem 0;
       font-family: "Noto Serif TC", serif;
-      font-size: 1.45rem;
-      margin: 0 0 0.5rem;
-      color: var(--stamp-red);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    h3 {
-      font-family: "Noto Serif TC", serif;
-      font-size: 1.15rem;
-      margin: 0 0 0.5rem;
-      color: var(--ink-main);
+      font-size: 1.38rem;
+      color: var(--mrt-blue-dark);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.45rem;
     }
 
     .lead {
-      margin: 0 0 1.25rem;
+      margin: 0 0 1.2rem 0;
       color: var(--ink-muted);
     }
 
-    /* Excerpts Grid */
-    .excerpts {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-      margin-block-end: 1.5rem;
-    }
-
-    .excerpt-figure {
-      margin: 0;
-      padding: 1.25rem;
-      background: var(--bg-paper);
-      border: 1px solid var(--border);
-      border-inline-start: 4px solid var(--stamp-red);
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .excerpt-figure.alt {
-      border-inline-start-color: var(--gold);
-    }
-
-    .excerpt-tag {
-      display: inline-block;
-      font-family: "Noto Serif TC", serif;
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--stamp-red);
-      margin-block-end: 0.6rem;
-    }
-
-    .excerpt-figure.alt .excerpt-tag {
-      color: #7c5a22;
-    }
-
-    blockquote {
-      margin: 0 0 0.75rem;
-      font-family: "Noto Serif TC", serif;
-      font-size: 1.05rem;
-      line-height: 1.9;
-      color: var(--ink-main);
-      text-indent: 2em;
-    }
-
-    figcaption {
-      font-size: 0.85rem;
-      color: var(--ink-muted);
-    }
-
-    /* Forms */
-    fieldset {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-      margin: 0 0 1.25rem;
-      background: #fcfaf4;
-    }
-
-    legend {
-      font-weight: 700;
-      padding-inline: 0.4rem;
-      color: var(--ink-main);
-    }
-
-    .radio-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.75rem;
-      margin-block-start: 0.5rem;
-    }
-
-    .radio-option {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      padding: 0.75rem 1rem;
-      min-height: 52px;
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .radio-option:has(input:checked) {
-      border-color: var(--stamp-red);
-      background: #fdf2f2;
-    }
-
-    .radio-option input[type="radio"] {
-      width: 1.25rem;
-      height: 1.25rem;
-      margin: 0;
-      accent-color: var(--stamp-red);
-      flex-shrink: 0;
-    }
-
-    .radio-option label {
-      cursor: pointer;
-      font-weight: 500;
-      flex: 1;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.25rem;
-      margin-block-end: 1.25rem;
-    }
-
-    .field label {
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .hint {
-      font-size: 0.85rem;
-      color: var(--ink-muted);
-    }
-
-    input[type="text"],
-    textarea {
-      font: inherit;
-      font-size: max(1rem, 1em);
-      padding: 0.7rem 0.85rem;
-      min-height: 48px;
-      border: 1.5px solid var(--border-strong);
-      border-radius: 8px;
-      background: #fff;
-      color: var(--ink-main);
-      width: 100%;
-    }
-
-    textarea {
-      min-height: 112px;
-      resize: vertical;
-    }
-
-    :is(input, textarea, button, a, summary):focus-visible {
-      outline: 3px solid var(--focus);
-      outline-offset: 2px;
-    }
-
-    :is(:user-invalid, .user-invalid-fallback) {
-      border-color: var(--err);
-      background-color: var(--err-bg);
-    }
-
-    .error-msg {
-      display: none;
-      color: var(--err);
-      font-size: 0.875rem;
-      font-weight: 500;
-      margin-block-start: 0.2rem;
-    }
-
-    :is(:user-invalid, .user-invalid-fallback) + .error-msg {
-      display: block;
-    }
-
-    .btn-primary {
-      font: inherit;
-      font-size: max(1rem, 1em);
-      font-weight: 700;
-      min-height: 48px;
-      padding: 0.7rem 1.5rem;
-      border: none;
-      border-radius: 8px;
-      background: var(--stamp-red);
-      color: #fff;
-      cursor: pointer;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--stamp-red-dark);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
-
-    .form-status {
-      margin-block-start: 0.75rem;
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--ok);
-      min-height: 1.5em;
-    }
-
-    /* Live Results Bars */
-    .results-box {
-      margin-block-start: 1.5rem;
-      padding: 1.25rem;
-      background: var(--bg-tint);
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .results-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-block-end: 0.75rem;
-    }
-
-    .bar-row {
-      margin-block-end: 0.85rem;
-    }
-
-    .bar-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-block-end: 0.3rem;
-    }
-
-    .bar-track {
-      height: 18px;
-      background: #e5dac7;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      width: var(--pct, 0%);
-      background: var(--stamp-red);
-      border-radius: 999px;
-      transition: width 0.45s ease;
-    }
-
-    .bar-fill.alt {
-      background: var(--gold);
-    }
-
-    /* Native Disclosures */
-    details {
-      margin-block-start: 1.25rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #faf6ee;
-      padding: 0.85rem 1.1rem;
-    }
-
-    summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--stamp-red);
-      min-height: 36px;
-      display: flex;
-      align-items: center;
-    }
-
-    details[open] summary {
-      margin-block-end: 0.75rem;
-      border-block-end: 1px dashed var(--border);
-      padding-block-end: 0.5rem;
-    }
-
-    /* Discussion Filter & Feed */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-block-end: 1.25rem;
-    }
-
-    .filter-btn {
-      font: inherit;
-      font-size: 0.9rem;
-      min-height: 44px;
-      padding: 0.35rem 0.95rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: #fff;
-      color: var(--ink-main);
-      cursor: pointer;
-    }
-
-    .filter-btn[aria-pressed="true"] {
-      background: var(--ink-main);
-      color: #fff;
-      border-color: var(--ink-main);
-    }
-
-    .msg-list {
-      list-style: none;
-      margin: 1.5rem 0 0;
-      padding: 0;
-      display: grid;
-      gap: 0.9rem;
-    }
-
-    .msg-item {
-      padding: 1rem 1.15rem;
-      background: var(--bg-paper);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    .msg-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      margin-block-end: 0.4rem;
-      font-size: 0.875rem;
-    }
-
-    .msg-author {
-      font-weight: 700;
-      color: var(--ink-main);
-    }
-
-    .msg-cat {
-      font-size: 0.78rem;
-      padding: 0.12rem 0.55rem;
-      border-radius: 999px;
-      background: #e9dfd0;
-      color: var(--stamp-red);
-      font-weight: 700;
-    }
-
-    .msg-time {
-      color: var(--ink-muted);
-      margin-inline-start: auto;
-    }
-
-    .msg-body {
-      margin: 0;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.95rem;
-    }
-
-    th, td {
-      border: 1px solid var(--border);
-      padding: 0.7rem 0.85rem;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    th {
-      background: var(--bg-tint);
-      font-weight: 700;
-    }
-
-    footer {
-      text-align: center;
-      padding-block: 1.5rem 2.5rem;
-      color: var(--ink-muted);
-      font-size: 0.875rem;
-    }
-
-    /* 4-Slide 3-Minute Presentation Deck */
+    /* 4-Slide Presentation Deck */
     .slide-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -581,47 +209,64 @@
 
     .slide-tab {
       min-height: 44px;
-      padding: 0.45rem 0.9rem;
+      padding: 0.45rem 0.95rem;
       border-radius: 999px;
       border: 1.5px solid var(--border-strong);
       background: var(--bg-card);
       color: var(--ink-main);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .slide-tab[aria-selected="true"] {
-      background: var(--stamp-red);
-      border-color: var(--stamp-red);
+      background: var(--mrt-blue);
+      border-color: var(--mrt-blue);
       color: #fff;
     }
 
     .slide-stage {
-      border: 2px solid var(--border-strong);
+      border: 2px solid var(--border);
       border-radius: var(--radius);
-      background: linear-gradient(180deg, #fffdf8 0%, #f8f2e6 100%);
+      background: #fcfaf6;
       padding: 1.35rem 1.25rem;
-      min-height: 230px;
     }
 
     .slide-kicker {
       display: inline-block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      color: var(--stamp-red);
-      background: #efe2da;
-      padding: 0.15rem 0.6rem;
+      color: var(--mrt-blue-dark);
+      background: #e0f2fe;
+      padding: 0.15rem 0.65rem;
       border-radius: 999px;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .slide-hero-box {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 1.75rem 1.25rem;
+      color: #fff;
+      background:
+        linear-gradient(125deg, rgba(0, 112, 189, 0.86) 0%, rgba(17, 24, 39, 0.84) 55%, rgba(227, 0, 44, 0.82) 100%),
+        url("./assets/hero-mrt.jpg") center / cover no-repeat;
+      margin-bottom: 1rem;
+    }
+
+    .slide-hero-box h3 {
+      margin: 0 0 0.5rem 0;
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.4rem;
+      color: #fff;
     }
 
     .slide-stage h3 {
-      margin: 0 0 0.6rem 0;
+      margin: 0 0 0.75rem 0;
       font-family: "Noto Serif TC", serif;
-      font-size: 1.3rem;
-      color: var(--ink-main);
+      font-size: 1.26rem;
     }
 
     .slide-nav {
@@ -629,7 +274,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      margin-top: 1rem;
+      margin-top: 1.15rem;
     }
 
     .slide-nav button {
@@ -649,15 +294,165 @@
       cursor: not-allowed;
     }
 
-    /* Confidence Slider & Reason Tags */
-    .confidence-wrap {
-      margin: 1rem 0;
+    /* Equal Dual News Cards (News App Push Style) */
+    .excerpts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 760px) {
+      .excerpts {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .news-card {
+      margin: 0;
+      padding: 1.25rem 1.2rem;
+      border-radius: var(--radius);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .news-card.card-a {
+      border: 2.5px solid var(--mrt-blue);
+    }
+
+    .news-card.card-b {
+      border: 2.5px solid var(--news-orange);
+    }
+
+    .news-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid #ece7de;
+    }
+
+    .news-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .badge-breaking {
+      display: inline-block;
+      background: var(--mrt-red);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.12rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .badge-card-id {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink-main);
+    }
+
+    .news-source {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .news-headline {
+      margin: 0 0 0.75rem 0;
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.16rem;
+      line-height: 1.5;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .news-body {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #2c2723;
+    }
+
+    /* Big Vote Buttons (A Blue, B Orange) */
+    .vote-panel {
+      background: var(--bg-tint);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .vote-panel h3 {
+      margin: 0 0 0.75rem 0;
+      font-size: 1.1rem;
+    }
+
+    .vote-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-top: 0.85rem;
+    }
+
+    @media (min-width: 600px) {
+      .vote-btn-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .vote-big-btn {
+      min-height: 60px;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: none;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .vote-big-btn:hover { opacity: 0.94; }
+    .vote-big-btn:active { transform: scale(0.98); }
+    .vote-big-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .vote-big-btn.btn-a { background: var(--mrt-blue); }
+    .vote-big-btn.btn-b { background: var(--news-orange); }
+
+    .vote-big-sub {
+      font-size: 0.8rem;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+
+    /* Post-vote panel (hidden until after voting) */
+    .post-vote-box {
+      margin-top: 1rem;
+      padding: 1.1rem;
+      border-radius: 12px;
+      background: #fff;
+      border: 1.5px solid var(--mrt-blue);
     }
 
     .confidence-slider {
       width: 100%;
       min-height: 44px;
-      accent-color: var(--stamp-red);
+      accent-color: var(--mrt-blue);
       cursor: pointer;
     }
 
@@ -665,12 +460,12 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin: 0.5rem 0 1rem 0;
+      margin: 0.55rem 0 0.9rem 0;
     }
 
     .reason-tag {
       min-height: 44px;
-      padding: 0.4rem 0.85rem;
+      padding: 0.35rem 0.85rem;
       border-radius: 999px;
       border: 1.5px solid var(--border-strong);
       background: var(--bg-card);
@@ -682,39 +477,364 @@
     }
 
     .reason-tag[aria-pressed="true"] {
-      background: var(--stamp-red);
-      border-color: var(--stamp-red);
+      background: var(--mrt-blue);
+      border-color: var(--mrt-blue);
       color: #fff;
     }
 
-    /* Clue Highlight (invisible until answer revealed) */
+    /* Animated Live Results Bars */
+    .results-box {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.2rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .results-header h3 { margin: 0; font-size: 1.08rem; }
+
+    .bar-row { margin-bottom: 0.85rem; }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .bar-track {
+      height: 18px;
+      border-radius: 999px;
+      background: #e7e1d7;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: var(--pct, 0%);
+      border-radius: 999px;
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bar-fill.fill-a { background: var(--mrt-blue); }
+    .bar-fill.fill-b { background: var(--news-orange); }
+
+    /* Reveal Stamps & 3-Color Clue Highlight (STRICTLY hidden before reveal!) */
+    details {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      background: #faf7f2;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      color: var(--ink-main);
+    }
+
+    .reveal-stamps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin: 0.9rem 0;
+    }
+
+    @media (min-width: 600px) {
+      .reveal-stamps { grid-template-columns: 1fr 1fr; }
+    }
+
+    .stamp-card {
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .stamp-card.real { border: 2px solid var(--ok-green); }
+    .stamp-card.fake { border: 2px solid var(--stamp-red); }
+
+    .stamp-badge {
+      display: inline-block;
+      font-weight: 900;
+      font-size: 0.86rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.45rem;
+    }
+
+    .stamp-badge.real {
+      background: #dcfce7;
+      color: var(--ok-green);
+      border: 1.5px solid var(--ok-green);
+    }
+
+    .stamp-badge.fake {
+      background: #fee2e2;
+      color: var(--stamp-red);
+      border: 1.5px solid var(--stamp-red);
+    }
+
+    /* Zero spoiler before reveal */
     .ai-clue {
       background: transparent;
       color: inherit;
       padding: 0;
-      border-radius: 3px;
-      transition: background-color 0.3s ease;
+      border: none;
+      font-weight: inherit;
     }
 
-    .clues-revealed .ai-clue {
-      background: #fde68a;
-      color: #7c2d12;
+    .clues-revealed .ai-clue[data-clue="source"] {
+      background: #fef08a;
+      color: #854d0e;
       padding: 0.05rem 0.25rem;
-      border-bottom: 2px solid var(--stamp-red);
+      border-bottom: 2px solid #ca8a04;
+      border-radius: 4px;
       font-weight: 700;
+    }
+
+    .clues-revealed .ai-clue[data-clue="number"] {
+      background: #fecaca;
+      color: #991b1b;
+      padding: 0.05rem 0.25rem;
+      border-bottom: 2px solid #dc2626;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .clues-revealed .ai-clue[data-clue="official"] {
+      background: #e9d5ff;
+      color: #6b21a8;
+      padding: 0.05rem 0.25rem;
+      border-bottom: 2px solid #9333ea;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .clue-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin: 0.75rem 0;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .legend-chip {
+      padding: 0.12rem 0.5rem;
+      border-radius: 4px;
+    }
+    .legend-source { background: #fef08a; color: #854d0e; border-bottom: 2px solid #ca8a04; }
+    .legend-number { background: #fecaca; color: #991b1b; border-bottom: 2px solid #dc2626; }
+    .legend-official { background: #e9d5ff; color: #6b21a8; border-bottom: 2px solid #9333ea; }
+
+    /* Dark Quote Poster */
+    .dark-poster {
+      background: linear-gradient(145deg, #18181b 0%, #0f172a 100%);
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 1.85rem 1.5rem;
+      border-left: 6px solid var(--mrt-red);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .dark-poster .poster-quote {
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(1.25rem, 3.4vw, 1.65rem);
+      font-weight: 900;
+      line-height: 1.5;
+      color: #fff;
+      margin: 0 0 0.85rem 0;
+    }
+
+    .dark-poster p {
+      margin: 0 0 0.6rem 0;
+      color: #cbd5e1;
+      font-size: 0.96rem;
+    }
+
+    /* Forms & Messages */
+    .field { margin-bottom: 1rem; }
+    .field label { display: block; font-weight: 700; margin-bottom: 0.2rem; }
+    .hint { display: block; font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 0.35rem; }
+
+    input[type="text"], textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.65rem 0.85rem;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: max(1rem, 1em);
+      background: #fff;
+      color: var(--ink-main);
+    }
+
+    textarea { min-height: 108px; resize: vertical; }
+
+    .btn-primary {
+      min-height: 48px;
+      padding: 0.65rem 1.35rem;
+      border: none;
+      border-radius: 10px;
+      background: var(--mrt-blue);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .radio-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.35rem;
+    }
+
+    .radio-option { position: relative; }
+    .radio-option input { position: absolute; opacity: 0; }
+    .radio-option label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .radio-option input:checked + label {
+      background: var(--mrt-blue);
+      border-color: var(--mrt-blue);
+      color: #fff;
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 0.35rem;
+      color: var(--stamp-red);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    :is(input, textarea):is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--stamp-red);
+      background: #fef2f2;
+    }
+
+    :is(input, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg {
+      display: block;
+    }
+
+    .form-status {
+      margin-top: 0.7rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--mrt-blue);
+      border-color: var(--mrt-blue);
+      color: #fff;
+    }
+
+    .msg-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .msg-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      background: #fcfaf6;
+    }
+
+    .msg-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.35rem;
+      font-size: 0.84rem;
+    }
+
+    .msg-author { font-weight: 700; }
+    .msg-cat {
+      font-size: 0.76rem;
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: var(--mrt-blue-dark);
+      font-weight: 700;
+    }
+    .msg-time { color: var(--ink-muted); margin-inline-start: auto; }
+    .msg-body { margin: 0; white-space: pre-wrap; word-break: break-word; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--border); padding: 0.7rem 0.8rem; text-align: left; vertical-align: top; }
+    th { background: var(--bg-tint); font-weight: 700; }
+
+    footer {
+      text-align: center;
+      padding-block: 1.5rem 2.5rem;
+      color: var(--ink-muted);
+      font-size: 0.86rem;
     }
   </style>
 </head>
 <body>
-  <header>
+  <header class="hero-header">
     <div class="container">
       <div class="eyebrow">國立空中大學 115 上《AI時代的中文敘事與思辨》・第 11 組</div>
-      <h1>一真一假：北捷 AI 時事快訊，哪則是真新聞？</h1>
-      <p class="subtitle">免登入、免註冊！點開就能參與「2026 北捷 AI 真假新聞盲測投票」與「第 11 組組員討論」。</p>
+      <h1>媒體新聞敘事即時快訊風：2026 北捷 AI 真假快訊盲測</h1>
+      <p class="subtitle">免登入、免註冊！點開就能參與課堂盲測投票與心得討論。</p>
       <div class="status-row">
         <span id="sync-badge" class="sync-badge" data-mode="local">🟡 本機預覽模式（尚未綁定雲端試算表）</span>
-        <button id="copy-link-btn" class="share-btn" type="button">📋 複製網頁連結分享給同學</button>
-        <span id="copy-status" role="status" aria-live="polite" style="font-size:0.875rem;color:#f0d7a7;"></span>
+        <button id="large-text-btn" class="header-btn" type="button" aria-pressed="false">🔍 大字閱讀模式</button>
+        <button id="copy-link-btn" class="header-btn" type="button">📋 複製連結</button>
+        <span id="copy-status" role="status" aria-live="polite" style="font-size:0.84rem;color:#fde68a;"></span>
       </div>
       <nav aria-label="頁面導覽">
         <ul>
@@ -724,14 +844,14 @@
           <li><a href="#group-plan">③ 第 11 組分工表</a></li>
         </ul>
       </nav>
+      <p class="hero-credit">主視覺插圖：板南線藍 × 淡水線紅雙色意象（AI 生成示意插圖）</p>
     </div>
   </header>
 
   <main class="container">
-    <!-- Presentation Mode: 4-Slide Deck -->
+    <!-- 4-Slide Presentation Mode -->
     <section id="presentation" class="card" aria-labelledby="pres-heading">
       <h2 id="pres-heading">🎤 第 11 組報告簡報</h2>
-      <p class="lead">媒體新聞敘事即時快訊風：2026 北捷 AI 真假快訊盲測</p>
 
       <div class="slide-tabs" role="tablist" aria-label="簡報頁數切換">
         <button class="slide-tab" type="button" role="tab" aria-selected="true" data-slide="0">第 1 頁：封面</button>
@@ -743,10 +863,13 @@
       <div class="slide-stage">
         <div class="slide-panel" data-slide-panel="0">
           <span class="slide-kicker">第 1 頁 / 共 4 頁</span>
-          <h3>媒體新聞敘事即時快訊風：2026 北捷 AI 真假快訊盲測</h3>
-          <p><strong>課程：</strong>國立空中大學 115 學年度上學期《AI時代的中文敘事與思辨》（ZZZ001）</p>
+          <div class="slide-hero-box">
+            <h3>媒體新聞敘事即時快訊風：2026 北捷 AI 真假快訊盲測</h3>
+            <p style="margin:0;font-size:0.9rem;opacity:0.9;">國立空中大學 115 學年度上學期《AI時代的中文敘事與思辨》（ZZZ001）</p>
+            <p style="margin:0.35rem 0 0 0;font-size:0.75rem;opacity:0.8;">插圖：AI 生成示意圖</p>
+          </div>
           <p><strong>授課教師：</strong>歐喜強 講師</p>
-          <p><strong>第 11 組組員：</strong>陳嬑萱、李雅慧、張庭語</p>
+          <p style="margin-bottom:0;"><strong>第 11 組組員：</strong>陳嬑萱、李雅慧、張庭語</p>
         </div>
 
         <div class="slide-panel" data-slide-panel="1" hidden>
@@ -756,7 +879,7 @@
           台北捷運攜手國內科技大廠打造全台首輛 AI 數位列車，率先於淡水信義線與板南線亮相。車廂搭載邊緣運算裝置，遇衝突對峙或奔跑可於 1 秒內同步傳影像至駕駛室，並整合裸視 3D 螢幕與 AI 環境音辨識功能；另於國父紀念館站建置的 AI 智慧人流管理系統，更於 2026 年 6 月奪下公共運輸界「UITP Awards」科技創新大獎。</p>
           <p><strong>【快訊乙】手機外放將受控！北捷擬於板南線試辦「AI 靜音感測車廂」　超標 65 分貝螢幕跳提醒</strong><br>
           針對通勤族反映車廂內滑短影音不戴耳機的噪音困擾，台北捷運公司傳出最快明年初於板南線 3 列尖峰列車試辦「AI 聲紋靜音感測系統」。車廂頂端麥克風若偵測到非人聲交談的手機外放音源持續逾 15 秒且超過 65 分貝，車門上方螢幕將即時亮起溫馨提示，並同步微調送風音量提醒當事人；北捷表示試辦期間以柔性勸導為主，暫不開罰。</p>
-          <p><a class="btn-primary" href="#blind-test" style="display:inline-block;text-decoration:none;margin-top:0.35rem;">你覺得哪一則是真新聞？點選投票</a></p>
+          <p style="margin-bottom:0;"><a class="btn-primary" href="#blind-test" style="display:inline-flex;align-items:center;text-decoration:none;">你覺得哪一則是真新聞？點選投票</a></p>
         </div>
 
         <div class="slide-panel" data-slide-panel="2" hidden>
@@ -764,87 +887,103 @@
           <h3>答案揭曉與官方查證</h3>
           <details id="slide3-reveal">
             <summary>🔍 揭曉答案（點擊展開）</summary>
-            <p><strong>✅ 【快訊甲】為真實新聞！</strong></p>
-            <ul>
+            <div class="reveal-stamps">
+              <div class="stamp-card real">
+                <span class="stamp-badge real">✓ 經官方查證真實</span>
+                <p style="margin:0;"><strong>【快訊甲】為真實新聞</strong></p>
+              </div>
+              <div class="stamp-card fake">
+                <span class="stamp-badge fake">🤖 AI 生成</span>
+                <p style="margin:0;"><strong>【快訊乙】為 AI 偽造之假快訊</strong>（北捷並無 65 分貝靜音車廂試辦計畫）</p>
+              </div>
+            </div>
+            <p><strong>🔗 官方查證連結：</strong></p>
+            <ul style="margin-bottom:0;">
               <li><a href="https://www.cna.com.tw/news/ahel/202503270086.aspx" target="_blank" rel="noopener noreferrer">中央社（CNA）｜宏碁AI數位列車開進北捷 即時偵測異常狀況</a></li>
               <li><a href="https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&amp;s=2B35AFF8A1453EC4" target="_blank" rel="noopener noreferrer">臺北市政府新聞稿｜首部AI數位列車啟航！踏入3D新世界</a></li>
               <li><a href="https://www.asmag.com.tw/showpost/13578.aspx" target="_blank" rel="noopener noreferrer">報導查證｜臺北捷運勇奪2026 UITP Awards卓越成就獎</a></li>
             </ul>
-            <p><strong>🤖 【快訊乙】為 AI 偽造之假快訊：</strong>完全虛構，台北捷運並無 65 分貝靜音感測車廂試辦計畫。</p>
           </details>
         </div>
 
         <div class="slide-panel" data-slide-panel="3" hidden>
           <span class="slide-kicker">第 4 頁 / 共 4 頁</span>
-          <h3>思辨收尾：數據看起來越精準，越要回頭查官方出處</h3>
-          <ul>
-            <li><strong>反差設計：</strong>真實的科技新聞（裸視 3D、國際大獎）聽起來反而像科幻；AI 假快訊反而寫得極度貼近日常生活。</li>
-            <li><strong>AI 偽裝關鍵：</strong>結合通勤痛點共鳴、偽精準數字（3 列、15 秒、65 分貝）以及公部門常見語彙（傳出、柔性勸導為主）。</li>
-            <li><strong>核心結論：</strong>在 AI 時代，最容易騙過人的不是華麗辭藻，而是「極度合理」的外衣；養成查核官方出處的習慣，才是我們的思辨防線。</li>
-          </ul>
+          <div class="dark-poster">
+            <p class="poster-quote">「數據看起來越精準，越要回頭查官方出處。」</p>
+            <p>真實的科技進展有時像科幻，AI 偽造的假快訊反而寫得像日常。當「通勤痛點＋偽精準數字＋公部門官話」拼在一起時，很容易讓人忘記查證。</p>
+            <p style="margin-bottom:0;">養成停下來查核官方來源的習慣，才是我們在 AI 時代最強的思辨防線。</p>
+          </div>
         </div>
 
         <div class="slide-nav">
           <button id="slide-prev" type="button" disabled>⬅ 上一頁</button>
-          <span id="slide-indicator" style="font-weight:700;font-size:0.92rem;">第 1 / 4 頁</span>
+          <span id="slide-indicator" style="font-weight:700;font-size:0.9rem;">第 1 / 4 頁</span>
           <button id="slide-next" type="button">下一頁 ➡</button>
         </div>
       </div>
     </section>
+
     <!-- Section 1: Blind Test & Live Vote -->
     <section id="blind-test" class="card" aria-labelledby="blind-test-heading">
-      <h2 id="blind-test-heading">① 一真一假盲測投票（課堂互動舞台）</h2>
-      <p class="lead">以下兩則 2026 台北捷運 AI 即時快訊，<strong>一則為經官方查證之真實新聞，另一則由 AI 偽造生成</strong>。請細讀標題、細節與官員回應，猜猜看哪一則才是真的！</p>
+      <h2 id="blind-test-heading">① 一真一假盲測投票</h2>
+      <p class="lead">以下兩則 2026 台北捷運 AI 即時快訊，<strong>一則為經官方查證之真實新聞，另一則由 AI 偽造生成</strong>。請細讀內容，投給您認為是真的那一則！</p>
 
       <div class="excerpts">
-        <figure class="excerpt-figure">
+        <figure class="news-card card-a">
           <div>
-            <span class="excerpt-tag">【快訊甲】</span>
-            <blockquote>
-              <strong>北捷導入「AI 數位列車」與智慧人流系統　車廂裝裸視 3D 還能 1 秒辨識異常與尖叫</strong><br><br>
-              台北捷運攜手國內科技大廠打造全台首輛 AI 數位列車，率先於淡水信義線與板南線亮相。車廂搭載邊緣運算裝置，遇衝突對峙或奔跑可於 1 秒內同步傳影像至駕駛室，並整合裸視 3D 螢幕與 AI 環境音辨識功能；另於國父紀念館站建置的 AI 智慧人流管理系統，更於 2026 年 6 月奪下公共運輸界「UITP Awards」科技創新大獎。
-            </blockquote>
+            <div class="news-meta-bar">
+              <div class="news-badges">
+                <span class="badge-breaking">即時快訊</span>
+                <span class="badge-card-id">【快訊甲】</span>
+              </div>
+              <span class="news-source">來源：即時新聞快訊彙整</span>
+            </div>
+            <h3 class="news-headline">北捷導入「AI 數位列車」與智慧人流系統　車廂裝裸視 3D 還能 1 秒辨識異常與尖叫</h3>
+            <p class="news-body">台北捷運攜手國內科技大廠打造全台首輛 AI 數位列車，率先於淡水信義線與板南線亮相。車廂搭載邊緣運算裝置，遇衝突對峙或奔跑可於 1 秒內同步傳影像至駕駛室，並整合裸視 3D 螢幕與 AI 環境音辨識功能；另於國父紀念館站建置的 AI 智慧人流管理系統，更於 2026 年 6 月奪下公共運輸界「UITP Awards」科技創新大獎。</p>
           </div>
-          <figcaption>即時快訊風格｜約 160 字・聽起來像科幻電影還是真實新聞？</figcaption>
         </figure>
 
-        <figure class="excerpt-figure alt">
+        <figure class="news-card card-b">
           <div>
-            <span class="excerpt-tag">【快訊乙】</span>
-            <blockquote id="news-b-quote">
-              <strong>手機外放將受控！北捷擬於板南線試辦「AI 靜音感測車廂」　超標 65 分貝螢幕跳提醒</strong><br><br>
-              針對通勤族反映車廂內滑短影音不戴耳機的噪音困擾，台北捷運公司<mark class="ai-clue">傳出最快明年初</mark>於板南線 <mark class="ai-clue">3 列</mark>尖峰列車試辦「AI 聲紋靜音感測系統」。車廂頂端麥克風若偵測到非人聲交談的手機外放音源持續<mark class="ai-clue">逾 15 秒且超過 65 分貝</mark>，車門上方螢幕將即時亮起溫馨提示，並同步微調送風音量提醒當事人；北捷表示試辦期間<mark class="ai-clue">以柔性勸導為主，暫不開罰</mark>。
-            </blockquote>
+            <div class="news-meta-bar">
+              <div class="news-badges">
+                <span class="badge-breaking">即時快訊</span>
+                <span class="badge-card-id">【快訊乙】</span>
+              </div>
+              <span class="news-source">來源：即時新聞快訊彙整</span>
+            </div>
+            <h3 class="news-headline">手機外放將受控！北捷擬於板南線試辦「AI 靜音感測車廂」　超標 65 分貝螢幕跳提醒</h3>
+            <p class="news-body">針對通勤族反映車廂內滑短影音不戴耳機的噪音困擾，台北捷運公司<span class="ai-clue" data-clue="source">傳出最快明年初</span>於板南線 <span class="ai-clue" data-clue="number">3 列</span>尖峰列車試辦「AI 聲紋靜音感測系統」。車廂頂端麥克風若偵測到非人聲交談的手機外放音源持續<span class="ai-clue" data-clue="number">逾 15 秒且超過 65 分貝</span>，車門上方螢幕將即時亮起溫馨提示，並同步微調送風音量提醒當事人；北捷表示試辦期間<span class="ai-clue" data-clue="official">以柔性勸導為主，暫不開罰</span>。</p>
           </div>
-          <figcaption>即時快訊風格｜約 160 字・有數據有痛點，是真實試辦還是 AI 偽造？</figcaption>
         </figure>
       </div>
 
-      <form id="vote-form" aria-labelledby="vote-form-title" novalidate>
-        <h3 id="vote-form-title">投下你的一票</h3>
-        <fieldset>
-          <legend>你認為哪一則是「真實新聞」？ <span aria-hidden="true">*</span></legend>
-          <div class="radio-grid">
-            <div class="radio-option">
-              <input type="radio" id="choice-a" name="choice" value="A" required>
-              <label for="choice-a">快訊甲（裸視 3D、1 秒辨識尖叫、獲國際大獎）</label>
-            </div>
-            <div class="radio-option">
-              <input type="radio" id="choice-b" name="choice" value="B" required>
-              <label for="choice-b">快訊乙（AI 靜音感測車廂、超標 65 分貝跳提醒）</label>
-            </div>
-          </div>
-        </fieldset>
-
-        <div class="confidence-wrap">
-          <label for="confidence-range" style="display:block;font-weight:700;margin-bottom:0.25rem;">
-            你有幾成把握？（信心滑桿）：<strong id="confidence-val" style="color:var(--stamp-red);">70%</strong>
-          </label>
-          <input type="range" id="confidence-range" class="confidence-slider" name="confidence" min="10" max="100" step="10" value="70">
+      <div class="vote-panel" aria-labelledby="vote-panel-title">
+        <h3 id="vote-panel-title">你覺得哪一則是真實新聞？點選直接投票</h3>
+        <div class="field" style="margin-bottom:0.5rem;">
+          <label for="voter-name">你的名字或暱稱（選填）</label>
+          <input type="text" id="voter-name" name="voter" maxlength="30" autocomplete="name" placeholder="可留白以匿名投票" enterkeyhint="done">
         </div>
+        <div class="vote-btn-grid">
+          <button id="vote-btn-a" class="vote-big-btn btn-a" type="button">
+            <span>投給【快訊甲】</span>
+            <span class="vote-big-sub">AI 數位列車・裸視 3D・UITP 獎</span>
+          </button>
+          <button id="vote-btn-b" class="vote-big-btn btn-b" type="button">
+            <span>投給【快訊乙】</span>
+            <span class="vote-big-sub">AI 靜音車廂・65 分貝提醒</span>
+          </button>
+        </div>
+        <div id="vote-status" class="form-status" role="status" aria-live="polite"></div>
 
-        <div class="field">
-          <span style="display:block;font-weight:700;">判斷理由標籤（可複選，免打字快速回饋）</span>
+        <!-- Revealed ONLY AFTER voting -->
+        <div id="post-vote-panel" class="post-vote-box" hidden>
+          <div style="font-weight:700;margin-bottom:0.45rem;">✅ 感謝投票！歡迎補充你的把握度與判斷理由（選填）</div>
+          <label for="confidence-range" style="display:block;font-weight:700;margin-bottom:0.2rem;">
+            你有幾成把握？：<strong id="confidence-val" style="color:var(--mrt-blue);">70%</strong>
+          </label>
+          <input type="range" id="confidence-range" class="confidence-slider" min="10" max="100" step="10" value="70">
+          <div style="font-weight:700;margin-top:0.45rem;">判斷理由標籤（可複選）：</div>
           <div class="reason-tags" role="group" aria-label="判斷理由標籤">
             <button type="button" class="reason-tag" aria-pressed="false" data-reason="看到精準數字">看到精準數字</button>
             <button type="button" class="reason-tag" aria-pressed="false" data-reason="官方標準口吻">官方標準口吻</button>
@@ -852,17 +991,10 @@
             <button type="button" class="reason-tag" aria-pressed="false" data-reason="科技感太科幻">科技感太科幻</button>
             <button type="button" class="reason-tag" aria-pressed="false" data-reason="消息來源模糊">消息來源模糊</button>
           </div>
+          <button id="post-vote-save-btn" class="btn-primary" type="button">送出補充回饋</button>
+          <div id="post-vote-status" class="form-status" role="status" aria-live="polite"></div>
         </div>
-
-        <div class="field">
-          <label for="voter-name">你的名字或暱稱（選填）</label>
-          <span id="voter-hint" class="hint">可填「陳同學」或留白以匿名投票</span>
-          <input type="text" id="voter-name" name="voter" maxlength="30" autocomplete="name" aria-describedby="voter-hint" enterkeyhint="done">
-        </div>
-
-        <button id="vote-submit-btn" class="btn-primary" type="submit">送出投票</button>
-        <div id="vote-status" class="form-status" role="status" aria-live="polite"></div>
-      </form>
+      </div>
 
       <div class="results-box" aria-live="polite">
         <div class="results-header">
@@ -875,40 +1007,58 @@
             <span id="stat-a">0 票（0%）</span>
           </div>
           <div class="bar-track">
-            <div id="bar-a" class="bar-fill" style="--pct: 0%;"></div>
+            <div id="bar-a" class="bar-fill fill-a" style="--pct: 0%;"></div>
           </div>
         </div>
-        <div class="bar-row" style="margin-block-end:0;">
+        <div class="bar-row" style="margin-bottom:0;">
           <div class="bar-label">
             <span>快訊乙（AI 靜音感測車廂 65 分貝）</span>
             <span id="stat-b">0 票（0%）</span>
           </div>
           <div class="bar-track">
-            <div id="bar-b" class="bar-fill alt" style="--pct: 0%;"></div>
+            <div id="bar-b" class="bar-fill fill-b" style="--pct: 0%;"></div>
           </div>
         </div>
       </div>
 
       <details id="reveal-details">
-        <summary>🔍 揭曉答案與假新聞破綻解析（點擊展開）</summary>
-        <p><strong>✅ 正確答案：【快訊甲】為經官方查證之真實新聞！</strong></p>
+        <summary>🔍 揭曉答案與三色線索解析（點擊展開）</summary>
+        <div class="reveal-stamps">
+          <div class="stamp-card real">
+            <span class="stamp-badge real">✓ 經官方查證真實</span>
+            <p style="margin:0;"><strong>【快訊甲】為真實新聞</strong></p>
+          </div>
+          <div class="stamp-card fake">
+            <span class="stamp-badge fake">🤖 AI 生成</span>
+            <p style="margin:0;"><strong>【快訊乙】為 AI 偽造之假快訊</strong></p>
+          </div>
+        </div>
+
+        <div class="clue-legend" aria-label="假新聞線索三色圖例">
+          <span>上方【快訊乙】已自動標記三類破綻線索：</span>
+          <span class="legend-chip legend-source">🟡 模糊消息來源</span>
+          <span class="legend-chip legend-number">🔴 偽精準數字</span>
+          <span class="legend-chip legend-official">🟣 公部門標準官話</span>
+        </div>
+
         <p><strong>🔗 官方新聞查證連結（點擊即可開新分頁驗證）：</strong></p>
         <ul>
           <li><a href="https://www.cna.com.tw/news/ahel/202503270086.aspx" target="_blank" rel="noopener noreferrer">中央社（CNA）｜宏碁AI數位列車開進北捷 即時偵測異常狀況</a></li>
           <li><a href="https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&amp;s=2B35AFF8A1453EC4" target="_blank" rel="noopener noreferrer">臺北市政府官方新聞稿｜首部AI數位列車啟航！臺北捷運、宏碁打造智慧運輸新標竿 踏入3D新世界</a></li>
           <li><a href="https://www.asmag.com.tw/showpost/13578.aspx" target="_blank" rel="noopener noreferrer">報導查證｜臺北捷運勇奪2026 UITP Awards卓越成就獎，AI人流管理創新成果躍上國際舞臺</a></li>
         </ul>
-        <ul>
-          <li><strong>為什麼【快訊乙】是 AI 編的卻超像真的？</strong> AI 精準抓住了台灣通勤族最有感的痛點（滑短影音開外放），並套用台灣新聞慣用的模糊消息來源（「傳出」「最快明年初」）、偽精準數據（「3 列」「15 秒」「65 分貝」）以及公部門標準官話（「柔性勸導為主，暫不開罰」）。</li>
-          <li><strong>本課思辨核心：</strong> AI 最強的偽裝不是華麗文采，而是「講得太合理」讓你忘了查證；在 AI 時代，<strong>數據看起來越精準，越要回頭查官方出處！</strong></li>
-        </ul>
+
+        <div class="dark-poster" style="margin-top:1rem;">
+          <p class="poster-quote">「數據看起來越精準，越要回頭查官方出處。」</p>
+          <p style="margin-bottom:0;">AI 最強的偽裝不是華麗辭藻，而是把痛點、數字與官話拼成「極度合理」的外衣。保持查證習慣，才是 AI 時代的思辨防線。</p>
+        </div>
       </details>
     </section>
 
     <!-- Section 2: Open Discussion Board -->
     <section id="discussion" class="card" aria-labelledby="discussion-heading">
       <h2 id="discussion-heading">② 同學即時討論與課堂回饋</h2>
-      <p class="lead">免登入！歡迎老師與全班同學留下「你為什麼猜甲或乙」的觀察，或分享辨識 AI 假新聞的心得！</p>
+      <p class="lead">免登入！歡迎老師與全班同學留下「你為什麼猜甲或乙」的觀察，或分享辨識 AI 假新聞的心得。</p>
 
       <form id="msg-form" aria-labelledby="msg-form-title" novalidate>
         <h3 id="msg-form-title">發表新留言</h3>
@@ -922,8 +1072,8 @@
           </div>
         </div>
 
-        <fieldset>
-          <legend>留言分類</legend>
+        <fieldset style="border:none;padding:0;margin:0 0 1rem 0;">
+          <legend style="font-weight:700;margin-bottom:0.25rem;">留言分類</legend>
           <div class="radio-grid">
             <div class="radio-option">
               <input type="radio" id="cat-guess" name="category" value="真假文本猜測" checked>
@@ -968,7 +1118,7 @@
     <!-- Section 3: Group 11 Roles -->
     <section id="group-plan" class="card" aria-labelledby="group-plan-heading">
       <h2 id="group-plan-heading">③ 第 11 組分工表</h2>
-      <p class="lead">依歐老師 11/30 期末分組名單，第 11 組實際聯繫與製作分工紀錄如下：</p>
+      <p class="lead">依歐喜強老師 11/30 期末分組名單，第 11 組實際聯繫與製作分工紀錄如下：</p>
 
       <div class="table-wrap">
         <table>
@@ -1007,7 +1157,7 @@
   </main>
 
   <footer>
-    國立空中大學 115 學年度上學期《AI時代的中文敘事與思辨》・第 11 組互動討論平台
+    國立空中大學 115 學年度上學期《AI時代的中文敘事與思辨》（歐喜強 講師）・第 11 組
   </footer>
 
   <script src="./config.js"></script>
@@ -1016,13 +1166,13 @@
       const cfg = window.CH101_CONFIG || {};
       const API_URL = (cfg.API_URL || '').trim();
       const POLL_MS = cfg.POLL_INTERVAL_MS || 15000;
-      const STORAGE_KEY = 'ch101_group11_local_state_v1';
+      const STORAGE_KEY = 'ch101_group11_local_state_v2';
 
       const defaultState = {
         votes: { A: 0, B: 0 },
         messages: [
           {
-            timestamp: '2026-12-19 19:50',
+            timestamp: '2026-12-19 23:40',
             author: '第11組-陳嬑萱',
             category: '課堂建議回饋',
             content: '歡迎老師與各位同學來參與第 11 組的北捷 AI 真假快訊盲測！投完票也可以在這裡分享你的判斷理由喔！'
@@ -1032,75 +1182,52 @@
 
       let state = loadLocalState();
       let activeFilter = 'ALL';
+      let lastVotedChoice = '';
 
-      // --- Accessible validation sync (:user-invalid + fallback) ---
-      const announcer = document.createElement('div');
-      announcer.setAttribute('aria-live', 'polite');
-      announcer.classList.add('visually-hidden');
-      document.body.append(announcer);
-
-      const supportsUserInvalid = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('selector(:user-invalid)');
-      const dirtyMap = new WeakMap();
-      const flagged = new WeakSet();
-
-      function linkError(el, shown) {
-        const errId = el.dataset.error;
-        if (!errId) return;
-        const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errId);
-        if (shown) ids.push(errId);
-        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
-        else el.removeAttribute('aria-describedby');
+      // --- Large Text Mode Toggle ---
+      const largeBtn = document.getElementById('large-text-btn');
+      if (largeBtn) {
+        largeBtn.addEventListener('click', () => {
+          const isLarge = document.body.classList.toggle('large-text');
+          largeBtn.setAttribute('aria-pressed', String(isLarge));
+        });
       }
 
-      function syncFieldAria(el, announce) {
-        if (!el.matches || !el.matches('input, textarea, select')) return;
-        const isInvalid = supportsUserInvalid
-          ? el.matches(':user-invalid')
-          : el.classList.contains('user-invalid-fallback');
-        if (isInvalid) {
-          el.setAttribute('aria-invalid', 'true');
-          linkError(el, true);
-          flagged.add(el);
-          if (announce && el.dataset.error) {
-            const errNode = document.getElementById(el.dataset.error);
-            if (errNode) announcer.textContent = errNode.textContent.trim();
-          }
-        } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
-          el.setAttribute('aria-invalid', 'false');
-          linkError(el, false);
-          flagged.delete(el);
-        }
+      // --- 4-Slide Presentation Switcher ---
+      let curSlide = 0;
+      const slideTabs = document.querySelectorAll('.slide-tab');
+      const slidePanels = document.querySelectorAll('.slide-panel');
+      const slidePrev = document.getElementById('slide-prev');
+      const slideNext = document.getElementById('slide-next');
+      const slideInd = document.getElementById('slide-indicator');
+
+      function showSlide(idx) {
+        curSlide = Math.max(0, Math.min(slidePanels.length - 1, idx));
+        slideTabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === curSlide)));
+        slidePanels.forEach((p, i) => { p.hidden = (i !== curSlide); });
+        if (slidePrev) slidePrev.disabled = (curSlide === 0);
+        if (slideNext) slideNext.disabled = (curSlide === slidePanels.length - 1);
+        if (slideInd) slideInd.textContent = `第 ${curSlide + 1} / ${slidePanels.length} 頁`;
       }
 
-      document.querySelectorAll('input, textarea, select').forEach((el) => {
-        el.setAttribute('aria-invalid', 'false');
+      slideTabs.forEach((t) => {
+        t.addEventListener('click', () => showSlide(Number(t.dataset.slide || 0)));
       });
+      if (slidePrev) slidePrev.addEventListener('click', () => showSlide(curSlide - 1));
+      if (slideNext) slideNext.addEventListener('click', () => showSlide(curSlide + 1));
 
-      document.addEventListener('blur', (e) => {
-        const el = e.target;
-        if (!el.matches || !el.matches('input, textarea, select')) return;
-        if (!supportsUserInvalid) {
-          const st = dirtyMap.get(el) || { interacted: false, blurred: false };
-          st.blurred = true;
-          dirtyMap.set(el, st);
-          if (st.interacted) el.classList.toggle('user-invalid-fallback', !el.validity.valid);
-        }
-        syncFieldAria(el, true);
-      }, true);
+      // --- Clue Highlight Sync on Reveal (ONLY when opened!) ---
+      const blindSection = document.getElementById('blind-test');
+      const revealDetails = document.getElementById('reveal-details');
+      const slide3Reveal = document.getElementById('slide3-reveal');
+      function syncClueHighlight() {
+        const isOpen = (revealDetails && revealDetails.open) || (slide3Reveal && slide3Reveal.open);
+        if (blindSection) blindSection.classList.toggle('clues-revealed', Boolean(isOpen));
+      }
+      if (revealDetails) revealDetails.addEventListener('toggle', syncClueHighlight);
+      if (slide3Reveal) slide3Reveal.addEventListener('toggle', syncClueHighlight);
 
-      document.addEventListener('input', (e) => {
-        const el = e.target;
-        if (!el.matches || !el.matches('input, textarea, select')) return;
-        if (!supportsUserInvalid) {
-          const st = dirtyMap.get(el) || { interacted: false, blurred: false };
-          st.interacted = true;
-          dirtyMap.set(el, st);
-          if (st.blurred) el.classList.toggle('user-invalid-fallback', !el.validity.valid);
-        }
-        if (el.hasAttribute('aria-invalid')) syncFieldAria(el, false);
-      });
-
-      // --- State helpers ---
+      // --- Storage & Rendering ---
       function loadLocalState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -1115,19 +1242,12 @@
         } catch (e) {}
       }
 
-      function formatNow() {
-        const d = new Date();
-        const pad = (n) => String(n).padStart(2, '0');
-        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-      }
-
-      // --- Render UI (strictly textContent, zero untrusted innerHTML) ---
       function renderVotes() {
         const a = Number(state.votes.A || 0);
         const b = Number(state.votes.B || 0);
         const total = a + b;
         const pctA = total ? Math.round((a / total) * 100) : 0;
-        const pctB = total ? (100 - pctA) : 0;
+        const pctB = total ? 100 - pctA : 0;
 
         document.getElementById('total-votes-text').textContent = `目前共 ${total} 票`;
         document.getElementById('stat-a').textContent = `${a} 票（${pctA}%）`;
@@ -1138,40 +1258,33 @@
 
       function renderMessages() {
         const list = document.getElementById('msg-list');
-        list.replaceChildren();
+        list.innerHTML = '';
         const items = (state.messages || []).filter((m) => activeFilter === 'ALL' || m.category === activeFilter);
         if (!items.length) {
           const empty = document.createElement('li');
           empty.className = 'msg-item';
-          empty.textContent = '目前此分類還沒有留言，歡迎成為第一位發言的同學！';
+          empty.textContent = '目前此分類還沒有留言，歡迎搶頭香分享你的看法！';
           list.append(empty);
           return;
         }
         items.forEach((m) => {
           const li = document.createElement('li');
           li.className = 'msg-item';
-
           const meta = document.createElement('div');
           meta.className = 'msg-meta';
-
           const author = document.createElement('span');
           author.className = 'msg-author';
           author.textContent = m.author || '匿名同學';
-
           const cat = document.createElement('span');
           cat.className = 'msg-cat';
-          cat.textContent = m.category || '組員討論';
-
+          cat.textContent = m.category || '真假文本猜測';
           const time = document.createElement('span');
           time.className = 'msg-time';
           time.textContent = m.timestamp || '';
-
           meta.append(author, cat, time);
-
           const body = document.createElement('p');
           body.className = 'msg-body';
           body.textContent = m.content || '';
-
           li.append(meta, body);
           list.append(li);
         });
@@ -1209,7 +1322,47 @@
         return res.json();
       }
 
-      // --- Confidence Slider & Reason Tags ---
+      // --- Big Vote Buttons (Blue A / Orange B) ---
+      const voteBtnA = document.getElementById('vote-btn-a');
+      const voteBtnB = document.getElementById('vote-btn-b');
+      const voteStatus = document.getElementById('vote-status');
+      const postVotePanel = document.getElementById('post-vote-panel');
+
+      async function castVote(choice) {
+        const voter = document.getElementById('voter-name').value.trim() || '匿名同學';
+        voteBtnA.disabled = true;
+        voteBtnB.disabled = true;
+        voteStatus.style.color = '#574f47';
+        voteStatus.textContent = '正在送出投票…';
+
+        try {
+          if (API_URL) {
+            const data = await postRemote({ type: 'vote', choice, voter });
+            if (data && data.ok) {
+              state = { votes: data.votes, messages: data.messages };
+            }
+          } else {
+            state.votes[choice] = Number(state.votes[choice] || 0) + 1;
+            saveLocalState();
+          }
+          lastVotedChoice = choice;
+          renderVotes();
+          voteStatus.style.color = '#15803d';
+          voteStatus.textContent = `✅ 投票成功！你投給了「快訊${choice === 'A' ? '甲' : '乙'}」。`;
+          if (postVotePanel) postVotePanel.hidden = false;
+        } catch (err) {
+          voteStatus.style.color = '#b91c1c';
+          voteStatus.textContent = '❌ 送出失敗，請稍後再試。';
+        } finally {
+          voteBtnA.disabled = false;
+          voteBtnB.disabled = false;
+        }
+      }
+
+      voteBtnA.addEventListener('click', () => castVote('A'));
+      voteBtnB.addEventListener('click', () => castVote('B'));
+
+      // --- Post-Vote Confidence Slider & Reason Tags ---
       const confRange = document.getElementById('confidence-range');
       const confVal = document.getElementById('confidence-val');
       if (confRange && confVal) {
@@ -1229,72 +1382,77 @@
         });
       });
 
-      // --- Clue Highlight Sync on Reveal ---
-      const blindSection = document.getElementById('blind-test');
-      const revealDetails = document.getElementById('reveal-details');
-      const slide3Reveal = document.getElementById('slide3-reveal');
-      function syncClueHighlight() {
-        const isOpen = (revealDetails && revealDetails.open) || (slide3Reveal && slide3Reveal.open);
-        if (blindSection) blindSection.classList.toggle('clues-revealed', Boolean(isOpen));
-      }
-      if (revealDetails) revealDetails.addEventListener('toggle', syncClueHighlight);
-      if (slide3Reveal) slide3Reveal.addEventListener('toggle', syncClueHighlight);
+      const postVoteSaveBtn = document.getElementById('post-vote-save-btn');
+      const postVoteStatus = document.getElementById('post-vote-status');
+      if (postVoteSaveBtn) {
+        postVoteSaveBtn.addEventListener('click', async () => {
+          const voter = document.getElementById('voter-name').value.trim() || '匿名同學';
+          const conf = confRange ? `${confRange.value}%` : '70%';
+          const reasons = Array.from(selectedReasons);
+          const choiceLabel = lastVotedChoice === 'A' ? '快訊甲' : '快訊乙';
+          const summaryText = `我投給【${choiceLabel}】（把握度 ${conf}${reasons.length ? '｜理由：' + reasons.join('、') : ''}）`;
 
-      // --- Vote Form Submit ---
-      const voteForm = document.getElementById('vote-form');
-      const voteBtn = document.getElementById('vote-submit-btn');
-      const voteStatus = document.getElementById('vote-status');
-
-      voteForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const checked = voteForm.querySelector('input[name="choice"]:checked');
-        if (!checked) {
-          voteStatus.style.color = '#b91c1c';
-          voteStatus.textContent = '❌ 請先點選「快訊甲」或「快訊乙」再送出投票！';
-          document.getElementById('choice-a').focus();
-          return;
-        }
-        const choice = checked.value;
-        const voter = document.getElementById('voter-name').value.trim() || '匿名同學';
-        const confidence = confRange ? `${confRange.value}%` : '70%';
-        const reasons = Array.from(selectedReasons);
-
-        voteBtn.disabled = true;
-        voteStatus.style.color = '#5a5147';
-        voteStatus.textContent = '正在送出投票…';
-
-        try {
-          if (API_URL) {
-            const data = await postRemote({ type: 'vote', choice, voter, confidence, reasons });
-            if (data && data.ok) {
-              state = { votes: data.votes, messages: data.messages };
+          postVoteSaveBtn.disabled = true;
+          try {
+            if (API_URL) {
+              const data = await postRemote({
+                type: 'message',
+                author: voter,
+                category: '真假文本猜測',
+                content: summaryText
+              });
+              if (data && data.ok) {
+                state = { votes: data.votes, messages: data.messages };
+                renderMessages();
+              }
             }
-          } else {
-            state.votes[choice] = Number(state.votes[choice] || 0) + 1;
-            saveLocalState();
+            postVoteStatus.style.color = '#15803d';
+            postVoteStatus.textContent = `✅ 已記錄你的回饋：${summaryText}`;
+          } catch (e) {
+            postVoteStatus.style.color = '#b91c1c';
+            postVoteStatus.textContent = '❌ 記錄失敗，請稍後再試。';
+          } finally {
+            postVoteSaveBtn.disabled = false;
           }
-          renderVotes();
-          voteStatus.style.color = '#1b6b3a';
-          const reasonSuffix = reasons.length ? `｜理由：${reasons.join('、')}` : '';
-          voteStatus.textContent = `✅ 投票成功！你投給了「快訊${choice === 'A' ? '甲' : '乙'}」（把握度 ${confidence}${reasonSuffix}）。`;
-        } catch (err) {
-          voteStatus.style.color = '#b91c1c';
-          voteStatus.textContent = '❌ 送出失敗，請稍後再試。';
-        } finally {
-          voteBtn.disabled = false;
-        }
-      });
+        });
+      }
 
-      // --- Discussion Form Submit ---
+      // --- Accessible Validation & Discussion Form ---
+      const supportsUserInvalid = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('selector(:user-invalid)');
+      const dirtyMap = new WeakMap();
+
+      function linkError(el, shown) {
+        const errId = el.dataset.error;
+        if (!errId) return;
+        const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errId);
+        if (shown) ids.push(errId);
+        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+        else el.removeAttribute('aria-describedby');
+      }
+
+      function syncFieldAria(el) {
+        if (!el.matches || !el.matches('input, textarea')) return;
+        const isInvalid = supportsUserInvalid ? el.matches(':user-invalid') : (dirtyMap.get(el) && !el.checkValidity());
+        if (!supportsUserInvalid) el.classList.toggle('user-invalid-fallback', Boolean(isInvalid));
+        el.setAttribute('aria-invalid', String(Boolean(isInvalid)));
+        linkError(el, Boolean(isInvalid));
+      }
+
       const msgForm = document.getElementById('msg-form');
       const msgBtn = document.getElementById('msg-submit-btn');
       const msgStatus = document.getElementById('msg-status');
       const msgTextarea = document.getElementById('msg-content');
 
-      // IME-safe Ctrl/Cmd+Enter submit
+      msgForm.querySelectorAll('input, textarea').forEach((el) => {
+        if (el.dataset.error) el.setAttribute('aria-invalid', 'false');
+        el.addEventListener('blur', () => { dirtyMap.set(el, true); syncFieldAria(el); });
+        el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') syncFieldAria(el); });
+      });
+
       msgTextarea.addEventListener('keydown', (e) => {
         if (e.isComposing) return;
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
           msgForm.requestSubmit();
         }
       });
@@ -1303,28 +1461,24 @@
         e.preventDefault();
         const authorEl = document.getElementById('msg-author');
         const contentEl = document.getElementById('msg-content');
-        let firstInvalid = null;
-
         [authorEl, contentEl].forEach((el) => {
-          if (!el.validity.valid) {
-            if (!supportsUserInvalid) el.classList.add('user-invalid-fallback');
-            syncFieldAria(el, false);
-            if (!firstInvalid) firstInvalid = el;
-          }
+          dirtyMap.set(el, true);
+          if (!el.checkValidity()) el.classList.add('user-invalid-fallback');
+          syncFieldAria(el);
         });
 
-        if (firstInvalid) {
-          firstInvalid.focus();
+        if (!msgForm.checkValidity()) {
+          msgForm.querySelector(':invalid').focus();
           return;
         }
 
         const author = authorEl.value.trim();
-        const content = contentEl.value.trim();
         const category = (msgForm.querySelector('input[name="category"]:checked') || {}).value || '真假文本猜測';
+        const content = contentEl.value.trim();
 
         msgBtn.disabled = true;
-        msgStatus.style.color = '#5a5147';
-        msgStatus.textContent = '正在張貼留言…';
+        msgStatus.style.color = '#574f47';
+        msgStatus.textContent = '正在送出留言…';
 
         try {
           if (API_URL) {
@@ -1333,14 +1487,16 @@
               state = { votes: data.votes, messages: data.messages };
             }
           } else {
-            state.messages.unshift({ timestamp: formatNow(), author, category, content });
+            const now = new Date();
+            const ts = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+            state.messages.unshift({ timestamp: ts, author, category, content });
             saveLocalState();
           }
           renderMessages();
           contentEl.value = '';
           contentEl.classList.remove('user-invalid-fallback');
-          syncFieldAria(contentEl, false);
-          msgStatus.style.color = '#1b6b3a';
+          syncFieldAria(contentEl);
+          msgStatus.style.color = '#15803d';
           msgStatus.textContent = '✅ 留言已成功發表！';
         } catch (err) {
           msgStatus.style.color = '#b91c1c';
@@ -1350,52 +1506,24 @@
         }
       });
 
-      // --- Filter Buttons ---
       document.querySelectorAll('.filter-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           activeFilter = btn.dataset.filter;
-          document.querySelectorAll('.filter-btn').forEach((b) => {
-            b.setAttribute('aria-pressed', String(b === btn));
-          });
+          document.querySelectorAll('.filter-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
           renderMessages();
         });
       });
 
-      // --- Copy Share Link ---
       document.getElementById('copy-link-btn').addEventListener('click', async () => {
         const statusEl = document.getElementById('copy-status');
         try {
           await navigator.clipboard.writeText(window.location.href);
-          statusEl.textContent = '✅ 已複製網址，可直接貼到 Webex 或 LINE 群組！';
+          statusEl.textContent = '✅ 已複製網址！';
         } catch (e) {
-          statusEl.textContent = '請直接複製瀏覽器上方網址列分享。';
+          statusEl.textContent = '請直接複製瀏覽器上方網址列。';
         }
       });
 
-      // --- 4-Slide Presentation Switcher ---
-      let curSlide = 0;
-      const slideTabs = document.querySelectorAll('.slide-tab');
-      const slidePanels = document.querySelectorAll('.slide-panel');
-      const slidePrev = document.getElementById('slide-prev');
-      const slideNext = document.getElementById('slide-next');
-      const slideInd = document.getElementById('slide-indicator');
-
-      function showSlide(idx) {
-        curSlide = Math.max(0, Math.min(slidePanels.length - 1, idx));
-        slideTabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === curSlide)));
-        slidePanels.forEach((p, i) => { p.hidden = (i !== curSlide); });
-        if (slidePrev) slidePrev.disabled = (curSlide === 0);
-        if (slideNext) slideNext.disabled = (curSlide === slidePanels.length - 1);
-        if (slideInd) slideInd.textContent = `第 ${curSlide + 1} / ${slidePanels.length} 頁`;
-      }
-
-      slideTabs.forEach((t) => {
-        t.addEventListener('click', () => showSlide(Number(t.dataset.slide || 0)));
-      });
-      if (slidePrev) slidePrev.addEventListener('click', () => showSlide(curSlide - 1));
-      if (slideNext) slideNext.addEventListener('click', () => showSlide(curSlide + 1));
-
-      // --- Initial Render & Cloud Sync ---
       renderVotes();
       renderMessages();
       if (API_URL) {
