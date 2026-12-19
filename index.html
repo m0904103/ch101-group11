@@ -649,77 +649,6 @@
       cursor: not-allowed;
     }
 
-    /* Countdown Ring */
-    .countdown-widget {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.85rem 1rem;
-      margin-bottom: 1.15rem;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg-tint);
-    }
-
-    .ring-wrap {
-      position: relative;
-      width: 64px;
-      height: 64px;
-      flex-shrink: 0;
-    }
-
-    .ring-svg {
-      width: 64px;
-      height: 64px;
-      transform: rotate(-90deg);
-    }
-
-    .ring-bg {
-      fill: none;
-      stroke: #dcd0bc;
-      stroke-width: 6;
-    }
-
-    .ring-fg {
-      fill: none;
-      stroke: var(--stamp-red);
-      stroke-width: 6;
-      stroke-linecap: round;
-      stroke-dasharray: 163.36;
-      stroke-dashoffset: 0;
-      transition: stroke-dashoffset 0.3s linear;
-    }
-
-    .ring-text {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--ink-main);
-    }
-
-    .timer-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    .timer-btn {
-      min-height: 44px;
-      padding: 0.4rem 0.9rem;
-      border-radius: 8px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg-card);
-      color: var(--ink-main);
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
     /* Confidence Slider & Reason Tags */
     .confidence-wrap {
       margin: 1rem 0;
@@ -866,23 +795,6 @@
     <section id="blind-test" class="card" aria-labelledby="blind-test-heading">
       <h2 id="blind-test-heading">① 一真一假盲測投票（課堂互動舞台）</h2>
       <p class="lead">以下兩則 2026 台北捷運 AI 即時快訊，<strong>一則為經官方查證之真實新聞，另一則由 AI 偽造生成</strong>。請細讀標題、細節與官員回應，猜猜看哪一則才是真的！</p>
-
-      <div class="countdown-widget" role="timer" aria-label="盲測讀題倒數計時器">
-        <div class="ring-wrap">
-          <svg class="ring-svg" viewBox="0 0 64 64" aria-hidden="true">
-            <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
-            <circle id="timer-ring-fg" class="ring-fg" cx="32" cy="32" r="26"></circle>
-          </svg>
-          <div id="timer-text" class="ring-text">30s</div>
-        </div>
-        <div>
-          <div style="font-weight:700;margin-bottom:0.35rem;">⏱️ 30 秒快速辨識挑戰（自由啟用）</div>
-          <div class="timer-controls">
-            <button id="timer-start-btn" class="timer-btn" type="button">▶ 開始 30 秒倒數</button>
-            <button id="timer-reset-btn" class="timer-btn" type="button">↺ 重設</button>
-          </div>
-        </div>
-      </div>
 
       <div class="excerpts">
         <figure class="excerpt-figure">
@@ -1295,54 +1207,6 @@
           body: JSON.stringify(payload)
         });
         return res.json();
-      }
-
-      // --- Countdown Ring Timer ---
-      const ringFg = document.getElementById('timer-ring-fg');
-      const timerText = document.getElementById('timer-text');
-      const timerStartBtn = document.getElementById('timer-start-btn');
-      const timerResetBtn = document.getElementById('timer-reset-btn');
-      const CIRCUMFERENCE = 163.36;
-      let timerLeft = 30;
-      let timerId = null;
-
-      function renderTimer() {
-        if (timerText) timerText.textContent = `${timerLeft}s`;
-        if (ringFg) {
-          const offset = CIRCUMFERENCE * (1 - timerLeft / 30);
-          ringFg.style.strokeDashoffset = String(offset);
-        }
-      }
-
-      if (timerStartBtn) {
-        timerStartBtn.addEventListener('click', () => {
-          if (timerId) {
-            clearInterval(timerId);
-            timerId = null;
-            timerStartBtn.textContent = '▶ 繼續倒數';
-            return;
-          }
-          if (timerLeft <= 0) timerLeft = 30;
-          timerStartBtn.textContent = '⏸ 暫停';
-          timerId = setInterval(() => {
-            timerLeft -= 1;
-            renderTimer();
-            if (timerLeft <= 0) {
-              clearInterval(timerId);
-              timerId = null;
-              timerStartBtn.textContent = '✅ 時間到！點我重來';
-            }
-          }, 1000);
-        });
-      }
-
-      if (timerResetBtn) {
-        timerResetBtn.addEventListener('click', () => {
-          if (timerId) { clearInterval(timerId); timerId = null; }
-          timerLeft = 30;
-          renderTimer();
-          if (timerStartBtn) timerStartBtn.textContent = '▶ 開始 30 秒倒數';
-        });
       }
 
       // --- Confidence Slider & Reason Tags ---
