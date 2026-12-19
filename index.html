@@ -648,6 +648,132 @@
       opacity: 0.45;
       cursor: not-allowed;
     }
+
+    /* Countdown Ring */
+    .countdown-widget {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.15rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-tint);
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+
+    .ring-svg {
+      width: 64px;
+      height: 64px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: #dcd0bc;
+      stroke-width: 6;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--stamp-red);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 163.36;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.3s linear;
+    }
+
+    .ring-text {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink-main);
+    }
+
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .timer-btn {
+      min-height: 44px;
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Confidence Slider & Reason Tags */
+    .confidence-wrap {
+      margin: 1rem 0;
+    }
+
+    .confidence-slider {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--stamp-red);
+      cursor: pointer;
+    }
+
+    .reason-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.5rem 0 1rem 0;
+    }
+
+    .reason-tag {
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reason-tag[aria-pressed="true"] {
+      background: var(--stamp-red);
+      border-color: var(--stamp-red);
+      color: #fff;
+    }
+
+    /* Clue Highlight (invisible until answer revealed) */
+    .ai-clue {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      border-radius: 3px;
+      transition: background-color 0.3s ease;
+    }
+
+    .clues-revealed .ai-clue {
+      background: #fde68a;
+      color: #7c2d12;
+      padding: 0.05rem 0.25rem;
+      border-bottom: 2px solid var(--stamp-red);
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
@@ -707,7 +833,7 @@
         <div class="slide-panel" data-slide-panel="2" hidden>
           <span class="slide-kicker">第 3 頁 / 共 4 頁</span>
           <h3>答案揭曉與官方查證</h3>
-          <details>
+          <details id="slide3-reveal">
             <summary>🔍 揭曉答案（點擊展開）</summary>
             <p><strong>✅ 【快訊甲】為真實新聞！</strong></p>
             <ul>
@@ -741,6 +867,23 @@
       <h2 id="blind-test-heading">① 一真一假盲測投票（課堂互動舞台）</h2>
       <p class="lead">以下兩則 2026 台北捷運 AI 即時快訊，<strong>一則為經官方查證之真實新聞，另一則由 AI 偽造生成</strong>。請細讀標題、細節與官員回應，猜猜看哪一則才是真的！</p>
 
+      <div class="countdown-widget" role="timer" aria-label="盲測讀題倒數計時器">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 64 64" aria-hidden="true">
+            <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
+            <circle id="timer-ring-fg" class="ring-fg" cx="32" cy="32" r="26"></circle>
+          </svg>
+          <div id="timer-text" class="ring-text">30s</div>
+        </div>
+        <div>
+          <div style="font-weight:700;margin-bottom:0.35rem;">⏱️ 30 秒快速辨識挑戰（自由啟用）</div>
+          <div class="timer-controls">
+            <button id="timer-start-btn" class="timer-btn" type="button">▶ 開始 30 秒倒數</button>
+            <button id="timer-reset-btn" class="timer-btn" type="button">↺ 重設</button>
+          </div>
+        </div>
+      </div>
+
       <div class="excerpts">
         <figure class="excerpt-figure">
           <div>
@@ -756,9 +899,9 @@
         <figure class="excerpt-figure alt">
           <div>
             <span class="excerpt-tag">【快訊乙】</span>
-            <blockquote>
+            <blockquote id="news-b-quote">
               <strong>手機外放將受控！北捷擬於板南線試辦「AI 靜音感測車廂」　超標 65 分貝螢幕跳提醒</strong><br><br>
-              針對通勤族反映車廂內滑短影音不戴耳機的噪音困擾，台北捷運公司傳出最快明年初於板南線 3 列尖峰列車試辦「AI 聲紋靜音感測系統」。車廂頂端麥克風若偵測到非人聲交談的手機外放音源持續逾 15 秒且超過 65 分貝，車門上方螢幕將即時亮起溫馨提示，並同步微調送風音量提醒當事人；北捷表示試辦期間以柔性勸導為主，暫不開罰。
+              針對通勤族反映車廂內滑短影音不戴耳機的噪音困擾，台北捷運公司<mark class="ai-clue">傳出最快明年初</mark>於板南線 <mark class="ai-clue">3 列</mark>尖峰列車試辦「AI 聲紋靜音感測系統」。車廂頂端麥克風若偵測到非人聲交談的手機外放音源持續<mark class="ai-clue">逾 15 秒且超過 65 分貝</mark>，車門上方螢幕將即時亮起溫馨提示，並同步微調送風音量提醒當事人；北捷表示試辦期間<mark class="ai-clue">以柔性勸導為主，暫不開罰</mark>。
             </blockquote>
           </div>
           <figcaption>即時快訊風格｜約 160 字・有數據有痛點，是真實試辦還是 AI 偽造？</figcaption>
@@ -780,6 +923,24 @@
             </div>
           </div>
         </fieldset>
+
+        <div class="confidence-wrap">
+          <label for="confidence-range" style="display:block;font-weight:700;margin-bottom:0.25rem;">
+            你有幾成把握？（信心滑桿）：<strong id="confidence-val" style="color:var(--stamp-red);">70%</strong>
+          </label>
+          <input type="range" id="confidence-range" class="confidence-slider" name="confidence" min="10" max="100" step="10" value="70">
+        </div>
+
+        <div class="field">
+          <span style="display:block;font-weight:700;">判斷理由標籤（可複選，免打字快速回饋）</span>
+          <div class="reason-tags" role="group" aria-label="判斷理由標籤">
+            <button type="button" class="reason-tag" aria-pressed="false" data-reason="看到精準數字">看到精準數字</button>
+            <button type="button" class="reason-tag" aria-pressed="false" data-reason="官方標準口吻">官方標準口吻</button>
+            <button type="button" class="reason-tag" aria-pressed="false" data-reason="貼近日常痛點">貼近日常痛點</button>
+            <button type="button" class="reason-tag" aria-pressed="false" data-reason="科技感太科幻">科技感太科幻</button>
+            <button type="button" class="reason-tag" aria-pressed="false" data-reason="消息來源模糊">消息來源模糊</button>
+          </div>
+        </div>
 
         <div class="field">
           <label for="voter-name">你的名字或暱稱（選填）</label>
@@ -816,7 +977,7 @@
         </div>
       </div>
 
-      <details>
+      <details id="reveal-details">
         <summary>🔍 揭曉答案與假新聞破綻解析（點擊展開）</summary>
         <p><strong>✅ 正確答案：【快訊甲】為經官方查證之真實新聞！</strong></p>
         <p><strong>🔗 官方新聞查證連結（點擊即可開新分頁驗證）：</strong></p>
@@ -1136,6 +1297,85 @@
         return res.json();
       }
 
+      // --- Countdown Ring Timer ---
+      const ringFg = document.getElementById('timer-ring-fg');
+      const timerText = document.getElementById('timer-text');
+      const timerStartBtn = document.getElementById('timer-start-btn');
+      const timerResetBtn = document.getElementById('timer-reset-btn');
+      const CIRCUMFERENCE = 163.36;
+      let timerLeft = 30;
+      let timerId = null;
+
+      function renderTimer() {
+        if (timerText) timerText.textContent = `${timerLeft}s`;
+        if (ringFg) {
+          const offset = CIRCUMFERENCE * (1 - timerLeft / 30);
+          ringFg.style.strokeDashoffset = String(offset);
+        }
+      }
+
+      if (timerStartBtn) {
+        timerStartBtn.addEventListener('click', () => {
+          if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+            timerStartBtn.textContent = '▶ 繼續倒數';
+            return;
+          }
+          if (timerLeft <= 0) timerLeft = 30;
+          timerStartBtn.textContent = '⏸ 暫停';
+          timerId = setInterval(() => {
+            timerLeft -= 1;
+            renderTimer();
+            if (timerLeft <= 0) {
+              clearInterval(timerId);
+              timerId = null;
+              timerStartBtn.textContent = '✅ 時間到！點我重來';
+            }
+          }, 1000);
+        });
+      }
+
+      if (timerResetBtn) {
+        timerResetBtn.addEventListener('click', () => {
+          if (timerId) { clearInterval(timerId); timerId = null; }
+          timerLeft = 30;
+          renderTimer();
+          if (timerStartBtn) timerStartBtn.textContent = '▶ 開始 30 秒倒數';
+        });
+      }
+
+      // --- Confidence Slider & Reason Tags ---
+      const confRange = document.getElementById('confidence-range');
+      const confVal = document.getElementById('confidence-val');
+      if (confRange && confVal) {
+        confRange.addEventListener('input', () => {
+          confVal.textContent = `${confRange.value}%`;
+        });
+      }
+
+      const selectedReasons = new Set();
+      document.querySelectorAll('.reason-tag').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const reason = btn.dataset.reason;
+          const active = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', String(!active));
+          if (active) selectedReasons.delete(reason);
+          else selectedReasons.add(reason);
+        });
+      });
+
+      // --- Clue Highlight Sync on Reveal ---
+      const blindSection = document.getElementById('blind-test');
+      const revealDetails = document.getElementById('reveal-details');
+      const slide3Reveal = document.getElementById('slide3-reveal');
+      function syncClueHighlight() {
+        const isOpen = (revealDetails && revealDetails.open) || (slide3Reveal && slide3Reveal.open);
+        if (blindSection) blindSection.classList.toggle('clues-revealed', Boolean(isOpen));
+      }
+      if (revealDetails) revealDetails.addEventListener('toggle', syncClueHighlight);
+      if (slide3Reveal) slide3Reveal.addEventListener('toggle', syncClueHighlight);
+
       // --- Vote Form Submit ---
       const voteForm = document.getElementById('vote-form');
       const voteBtn = document.getElementById('vote-submit-btn');
@@ -1152,6 +1392,8 @@
         }
         const choice = checked.value;
         const voter = document.getElementById('voter-name').value.trim() || '匿名同學';
+        const confidence = confRange ? `${confRange.value}%` : '70%';
+        const reasons = Array.from(selectedReasons);
 
         voteBtn.disabled = true;
         voteStatus.style.color = '#5a5147';
@@ -1159,7 +1401,7 @@
 
         try {
           if (API_URL) {
-            const data = await postRemote({ type: 'vote', choice, voter });
+            const data = await postRemote({ type: 'vote', choice, voter, confidence, reasons });
             if (data && data.ok) {
               state = { votes: data.votes, messages: data.messages };
             }
@@ -1169,7 +1411,8 @@
           }
           renderVotes();
           voteStatus.style.color = '#1b6b3a';
-          voteStatus.textContent = `✅ 投票成功！你投給了「快訊${choice === 'A' ? '甲' : '乙'}」。`;
+          const reasonSuffix = reasons.length ? `｜理由：${reasons.join('、')}` : '';
+          voteStatus.textContent = `✅ 投票成功！你投給了「快訊${choice === 'A' ? '甲' : '乙'}」（把握度 ${confidence}${reasonSuffix}）。`;
         } catch (err) {
           voteStatus.style.color = '#b91c1c';
           voteStatus.textContent = '❌ 送出失敗，請稍後再試。';
