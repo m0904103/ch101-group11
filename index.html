@@ -32,7 +32,7 @@
 
     html {
       scroll-behavior: smooth;
-      font-size: 18px;
+      font-size: 19px;
       max-width: 100%;
       overflow-x: hidden;
     }
@@ -48,7 +48,7 @@
     }
 
     body.large-text {
-      font-size: 21px;
+      font-size: 22px;
     }
 
     .container {
@@ -203,7 +203,8 @@
       font-family: "Noto Serif TC", serif;
       font-size: 1.38rem;
       color: var(--mrt-blue-dark);
-      border-bottom: 2px solid var(--border);
+      border-bottom: 3px solid transparent;
+      border-image: linear-gradient(90deg, var(--mrt-blue), var(--mrt-red)) 1;
       padding-bottom: 0.45rem;
     }
 
@@ -277,9 +278,186 @@
     }
 
     .slide-stage h3 {
-      margin: 0 0 0.75rem 0;
+      margin: 0 0 0.85rem 0;
       font-family: "Noto Serif TC", serif;
-      font-size: 1.26rem;
+      font-size: 1.28rem;
+    }
+
+    .slide-panel > h3 {
+      padding-bottom: 0.4rem;
+      border-bottom: 3px solid transparent;
+      border-image: linear-gradient(90deg, var(--mrt-blue), var(--mrt-red)) 1;
+    }
+
+    /* Slide 2: Two-card VS layout */
+    .slide2-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.85rem;
+      align-items: stretch;
+      margin: 0.85rem 0 1.2rem 0;
+    }
+
+    @media (min-width: 720px) {
+      .slide2-grid {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        gap: 0.9rem;
+        align-items: center;
+      }
+    }
+
+    .slide-news-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.2rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      min-width: 0;
+      height: 100%;
+    }
+
+    .slide-news-card.card-a {
+      border-color: var(--mrt-blue);
+      border-top: 5px solid var(--mrt-blue);
+    }
+
+    .slide-news-card.card-b {
+      border-color: var(--news-orange);
+      border-top: 5px solid var(--news-orange);
+    }
+
+    .slide-news-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.14rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .card-a .slide-news-tag { background: #e0f2fe; color: var(--mrt-blue-dark); }
+    .card-b .slide-news-tag { background: #ffedd5; color: #9a3412; }
+
+    .slide-news-title {
+      margin: 0 0 0.7rem 0;
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      line-height: 1.48;
+      color: var(--ink-main);
+    }
+
+    .slide-news-body {
+      margin: 0;
+      font-size: 0.97rem;
+      line-height: 1.85;
+      color: var(--ink-main);
+    }
+
+    .vs-badge {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      color: #fff;
+      background: linear-gradient(135deg, var(--mrt-blue) 0%, var(--mrt-red) 100%);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+
+    .slide-cta-center {
+      display: flex;
+      justify-content: center;
+      margin-top: 0.35rem;
+    }
+
+    /* Slide 3: Mystery cards before reveal & Official button links */
+    .mystery-cards {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.85rem;
+      margin: 0.85rem 0 1rem 0;
+    }
+
+    @media (min-width: 600px) {
+      .mystery-cards {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    .mystery-card {
+      background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
+      border-radius: 14px;
+      padding: 1.45rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .mystery-card.card-a { border: 2.5px solid var(--mrt-blue); }
+    .mystery-card.card-b { border: 2.5px solid var(--news-orange); }
+
+    .mystery-q {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 0.65rem auto;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .mystery-card.card-a .mystery-q { background: var(--mrt-blue); }
+    .mystery-card.card-b .mystery-q { background: var(--news-orange); }
+
+    .mystery-label {
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .official-btn-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .official-btn-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .official-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 48px;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--mrt-blue);
+      background: #eff6ff;
+      color: var(--mrt-blue-dark);
+      font-weight: 800;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .official-btn:hover {
+      background: #dbeafe;
+      transform: translateY(-1px);
     }
 
     .slide-nav {
@@ -887,16 +1065,37 @@
         <div class="slide-panel" data-slide-panel="1" hidden>
           <span class="slide-kicker">第 2 頁 / 共 4 頁</span>
           <h3>以下兩則北捷 AI 快訊，哪一則是真實新聞？</h3>
-          <p><strong>【快訊甲】北捷導入「AI 數位列車」與智慧人流系統　車廂裝裸視 3D 還能 1 秒辨識異常與尖叫</strong><br>
-          台北捷運攜手國內科技大廠打造全台首輛 AI 數位列車，率先於淡水信義線與板南線亮相。車廂搭載邊緣運算裝置，遇衝突對峙或奔跑可於 1 秒內同步傳影像至駕駛室，並整合裸視 3D 螢幕與 AI 環境音辨識功能；另於國父紀念館站建置的 AI 智慧人流管理系統，更於 2026 年 6 月奪下公共運輸界「UITP Awards」科技創新大獎。</p>
-          <p><strong>【快訊乙】北捷試辦AI車廂音量偵測／板南線3列車先行 最快明年初上路</strong><br>
-          台北捷運傳出將導入新一波AI偵測功能，針對通勤族最常反映的車廂講電話與手機外放音量過大問題進行管理。據了解，北捷目前先選定板南線3列一般電聯車試辦，透過車頂既有麥克風搭配AI演算法，若偵測到特定區域持續逾15秒、超過65分貝的異常噪音，系統將自動推播提醒至該節車廂顯示幕與司機員端，預計最快明年初正式上路，初期將以柔性勸導為主，暫不開罰。</p>
-          <p style="margin-bottom:0;"><a class="btn-primary" href="#blind-test" style="display:inline-flex;align-items:center;text-decoration:none;">你覺得哪一則是真新聞？點選投票</a></p>
+          <div class="slide2-grid">
+            <article class="slide-news-card card-a">
+              <span class="slide-news-tag">【快訊甲】</span>
+              <h4 class="slide-news-title">北捷導入「AI 數位列車」與智慧人流系統　車廂裝裸視 3D 還能 1 秒辨識異常與尖叫</h4>
+              <p class="slide-news-body">台北捷運攜手國內科技大廠打造全台首輛 AI 數位列車，率先於淡水信義線與板南線亮相。車廂搭載邊緣運算裝置，遇衝突對峙或奔跑可於 1 秒內同步傳影像至駕駛室，並整合裸視 3D 螢幕與 AI 環境音辨識功能；另於國父紀念館站建置的 AI 智慧人流管理系統，更於 2026 年 6 月奪下公共運輸界「UITP Awards」科技創新大獎。</p>
+            </article>
+            <div class="vs-badge" aria-hidden="true">VS</div>
+            <article class="slide-news-card card-b">
+              <span class="slide-news-tag">【快訊乙】</span>
+              <h4 class="slide-news-title">北捷試辦AI車廂音量偵測／板南線3列車先行 最快明年初上路</h4>
+              <p class="slide-news-body">台北捷運傳出將導入新一波AI偵測功能，針對通勤族最常反映的車廂講電話與手機外放音量過大問題進行管理。據了解，北捷目前先選定板南線3列一般電聯車試辦，透過車頂既有麥克風搭配AI演算法，若偵測到特定區域持續逾15秒、超過65分貝的異常噪音，系統將自動推播提醒至該節車廂顯示幕與司機員端，預計最快明年初正式上路，初期將以柔性勸導為主，暫不開罰。</p>
+            </article>
+          </div>
+          <div class="slide-cta-center">
+            <a class="btn-primary" href="#blind-test" style="display:inline-flex;align-items:center;text-decoration:none;">你覺得哪一則是真新聞？點選投票</a>
+          </div>
         </div>
 
         <div class="slide-panel" data-slide-panel="2" hidden>
           <span class="slide-kicker">第 3 頁 / 共 4 頁</span>
           <h3>答案揭曉與官方查證</h3>
+          <div id="slide3-mystery" class="mystery-cards" aria-hidden="true">
+            <div class="mystery-card card-a">
+              <div class="mystery-q">？</div>
+              <p class="mystery-label">【快訊甲】真實性待揭曉</p>
+            </div>
+            <div class="mystery-card card-b">
+              <div class="mystery-q">？</div>
+              <p class="mystery-label">【快訊乙】真實性待揭曉</p>
+            </div>
+          </div>
           <details id="slide3-reveal">
             <summary>🔍 揭曉答案（點擊展開）</summary>
             <div class="reveal-stamps">
@@ -909,12 +1108,17 @@
                 <p style="margin:0;"><strong>【快訊乙】為 AI 偽造之假快訊</strong>（北捷並無 65 分貝車廂音量偵測系統試辦計畫）</p>
               </div>
             </div>
-            <p><strong>🔗 官方查證連結：</strong></p>
-            <ul style="margin-bottom:0;">
-              <li><a href="https://www.cna.com.tw/news/ahel/202503270086.aspx" target="_blank" rel="noopener noreferrer">中央社（CNA）｜宏碁AI數位列車開進北捷 即時偵測異常狀況</a></li>
-              <li><a href="https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&amp;s=2B35AFF8A1453EC4" target="_blank" rel="noopener noreferrer">臺北市政府新聞稿｜首部AI數位列車啟航！踏入3D新世界</a></li>
-              <li><a href="https://www.asmag.com.tw/showpost/13578.aspx" target="_blank" rel="noopener noreferrer">報導查證｜臺北捷運勇奪2026 UITP Awards卓越成就獎</a></li>
-            </ul>
+            <div class="clue-legend" aria-label="假新聞線索三色圖例">
+              <span class="legend-chip legend-source">🟡 模糊消息來源</span>
+              <span class="legend-chip legend-number">🔴 偽精準數字</span>
+              <span class="legend-chip legend-official">🟣 公部門標準官話</span>
+            </div>
+            <p style="margin:0.75rem 0 0.35rem 0;"><strong>🔗 官方查證來源（點擊按鈕開新分頁驗證）：</strong></p>
+            <div class="official-btn-grid">
+              <a class="official-btn" href="https://www.cna.com.tw/news/ahel/202503270086.aspx" target="_blank" rel="noopener noreferrer">中央社（CNA）<br>AI 數位列車報導</a>
+              <a class="official-btn" href="https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&amp;s=2B35AFF8A1453EC4" target="_blank" rel="noopener noreferrer">臺北市政府新聞稿<br>首部 AI 數位列車啟航</a>
+              <a class="official-btn" href="https://www.asmag.com.tw/showpost/13578.aspx" target="_blank" rel="noopener noreferrer">國際獎項查證<br>2026 UITP Awards</a>
+            </div>
           </details>
         </div>
 
@@ -1053,12 +1257,12 @@
           <span class="legend-chip legend-official">🟣 公部門標準官話</span>
         </div>
 
-        <p><strong>🔗 官方新聞查證連結（點擊即可開新分頁驗證）：</strong></p>
-        <ul>
-          <li><a href="https://www.cna.com.tw/news/ahel/202503270086.aspx" target="_blank" rel="noopener noreferrer">中央社（CNA）｜宏碁AI數位列車開進北捷 即時偵測異常狀況</a></li>
-          <li><a href="https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&amp;s=2B35AFF8A1453EC4" target="_blank" rel="noopener noreferrer">臺北市政府官方新聞稿｜首部AI數位列車啟航！臺北捷運、宏碁打造智慧運輸新標竿 踏入3D新世界</a></li>
-          <li><a href="https://www.asmag.com.tw/showpost/13578.aspx" target="_blank" rel="noopener noreferrer">報導查證｜臺北捷運勇奪2026 UITP Awards卓越成就獎，AI人流管理創新成果躍上國際舞臺</a></li>
-        </ul>
+        <p><strong>🔗 官方新聞查證來源（點擊按鈕開新分頁驗證）：</strong></p>
+        <div class="official-btn-grid">
+          <a class="official-btn" href="https://www.cna.com.tw/news/ahel/202503270086.aspx" target="_blank" rel="noopener noreferrer">中央社（CNA）<br>AI 數位列車報導</a>
+          <a class="official-btn" href="https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&amp;s=2B35AFF8A1453EC4" target="_blank" rel="noopener noreferrer">臺北市政府新聞稿<br>首部 AI 數位列車啟航</a>
+          <a class="official-btn" href="https://www.asmag.com.tw/showpost/13578.aspx" target="_blank" rel="noopener noreferrer">國際獎項查證<br>2026 UITP Awards</a>
+        </div>
 
         <div class="dark-poster" style="margin-top:1rem;">
           <p class="poster-quote">「數據看起來越精準，越要回頭查官方出處。」</p>
@@ -1232,9 +1436,11 @@
       const blindSection = document.getElementById('blind-test');
       const revealDetails = document.getElementById('reveal-details');
       const slide3Reveal = document.getElementById('slide3-reveal');
+      const slide3Mystery = document.getElementById('slide3-mystery');
       function syncClueHighlight() {
         const isOpen = (revealDetails && revealDetails.open) || (slide3Reveal && slide3Reveal.open);
         if (blindSection) blindSection.classList.toggle('clues-revealed', Boolean(isOpen));
+        if (slide3Mystery && slide3Reveal) slide3Mystery.hidden = Boolean(slide3Reveal.open);
       }
       if (revealDetails) revealDetails.addEventListener('toggle', syncClueHighlight);
       if (slide3Reveal) slide3Reveal.addEventListener('toggle', syncClueHighlight);
